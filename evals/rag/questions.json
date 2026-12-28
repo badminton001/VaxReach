@@ -1,0 +1,611 @@
+{
+ "description": "Test questions for the VaxReach RAG pipeline. `relevant_docs` lists the documents that contain the answer (document-level gold labels); `evidence` is a case-insensitive regular expression that a passage of a relevant document must match to count as the answering passage (passage-level gold label). `barrier` links a question to the barrier code it serves; `type` is the kind of question (facts, communication, interventions). Questions with `answerable: false` have no answer in the knowledge base and must be refused. Questions with `style: colloquial` are phrased the way a resident would speak, with little word overlap with the documents.",
+ "questions": [
+  {
+   "id": "E1",
+   "barrier": "doubts_effectiveness",
+   "type": "facts",
+   "answerable": true,
+   "question": "How much does flu vaccination reduce the risk of having to see a doctor for flu?",
+   "relevant_docs": [
+    "cdc-flu-vaccine-benefits",
+    "cdc-flu-vaccine-key-facts",
+    "cdc-flu-vaccine-effectiveness"
+   ],
+   "evidence": "40-60%|40% (to|and) 60%|40 to 60 percent"
+  },
+  {
+   "id": "E2",
+   "barrier": "doubts_effectiveness",
+   "type": "facts",
+   "answerable": true,
+   "question": "Is the flu vaccine still worth getting in a season when it is not well matched to the circulating viruses?",
+   "relevant_docs": [
+    "cdc-flu-vaccine-key-facts",
+    "cdc-flu-vaccine-effectiveness",
+    "cdc-flu-vaccine-benefits",
+    "cdc-flu-misconceptions"
+   ],
+   "evidence": "well.matched|similar to|less than optimal match|drift"
+  },
+  {
+   "id": "E3",
+   "barrier": "doubts_effectiveness",
+   "type": "communication",
+   "answerable": true,
+   "question": "A resident says the flu shot does not work because they got sick anyway after being vaccinated. What explains this?",
+   "relevant_docs": [
+    "cdc-flu-misconceptions",
+    "cdc-flu-vaccine-key-facts"
+   ],
+   "evidence": "other respiratory viruses|still get sick|two weeks"
+  },
+  {
+   "id": "E4",
+   "barrier": "doubts_effectiveness",
+   "type": "facts",
+   "answerable": true,
+   "question": "Does flu vaccination make the illness less severe in people who are vaccinated but still get sick?",
+   "relevant_docs": [
+    "cdc-flu-vaccine-benefits",
+    "cdc-flu-vaccine-key-facts",
+    "cdc-flu-misconceptions"
+   ],
+   "evidence": "severity of illness|less severe|ICU admission"
+  },
+  {
+   "id": "R1",
+   "barrier": "low_perceived_risk",
+   "type": "facts",
+   "answerable": true,
+   "question": "How severe was the 2024-2025 flu season in the United States compared with earlier seasons?",
+   "relevant_docs": [
+    "cdc-flu-burden-2024-25"
+   ],
+   "evidence": "high severity|higher than any season"
+  },
+  {
+   "id": "R2",
+   "barrier": "low_perceived_risk",
+   "type": "facts",
+   "answerable": true,
+   "question": "Which groups of people are at higher risk of serious flu complications?",
+   "relevant_docs": [
+    "cdc-flu-high-risk",
+    "cdc-flu-about",
+    "cdc-flu-65-over",
+    "cdc-flu-vaccine-key-facts",
+    "cdc-who-should-vaccinate"
+   ],
+   "evidence": "(higher|increased) risk"
+  },
+  {
+   "id": "R3",
+   "barrier": "low_perceived_risk",
+   "type": "communication",
+   "answerable": true,
+   "question": "Can a healthy person get seriously ill from flu, and can they spread it to others before feeling sick?",
+   "relevant_docs": [
+    "cdc-flu-about",
+    "cdc-flu-misconceptions",
+    "cdc-flu-vaccine-key-facts"
+   ],
+   "evidence": "healthy (people|adults)|Flu illness can be serious|one day before"
+  },
+  {
+   "id": "R4",
+   "barrier": "low_perceived_risk",
+   "type": "facts",
+   "answerable": true,
+   "question": "Why is flu more dangerous during pregnancy and does vaccination protect the baby?",
+   "relevant_docs": [
+    "cdc-flu-pregnancy",
+    "cdc-flu-vaccine-benefits"
+   ],
+   "evidence": "pregnan"
+  },
+  {
+   "id": "R5",
+   "barrier": "low_perceived_risk",
+   "type": "facts",
+   "answerable": true,
+   "question": "How many flu illnesses, hospitalizations and deaths did vaccination prevent in the 2024-2025 season?",
+   "relevant_docs": [
+    "cdc-flu-burden-2024-25"
+   ],
+   "evidence": "prevented"
+  },
+  {
+   "id": "S1",
+   "barrier": "fears_side_effects",
+   "type": "facts",
+   "answerable": true,
+   "question": "Can the flu shot give you the flu?",
+   "relevant_docs": [
+    "cdc-flu-vaccine-key-facts",
+    "cdc-flu-misconceptions",
+    "cdc-flu-vaccine-safety-overview",
+    "cdc-vis-flu-inactivated"
+   ],
+   "evidence": "cannot cause flu|can't get flu|not give you flu|cannot get flu|do not cause flu|does not cause flu"
+  },
+  {
+   "id": "S2",
+   "barrier": "fears_side_effects",
+   "type": "facts",
+   "answerable": true,
+   "question": "What are the common side effects of a flu shot and how long do they last?",
+   "relevant_docs": [
+    "cdc-flu-vaccine-key-facts",
+    "cdc-flu-misconceptions",
+    "cdc-flu-vaccine-safety",
+    "cdc-flu-vaccine-safety-overview",
+    "cdc-vis-flu-inactivated"
+   ],
+   "evidence": "soreness|redness"
+  },
+  {
+   "id": "S3",
+   "barrier": "fears_side_effects",
+   "type": "facts",
+   "answerable": true,
+   "question": "How large is the risk of Guillain-Barre syndrome after flu vaccination?",
+   "relevant_docs": [
+    "cdc-flu-gbs",
+    "cdc-flu-vaccine-safety",
+    "cdc-flu-vaccine-safety-overview"
+   ],
+   "evidence": "per million|one million"
+  },
+  {
+   "id": "S4",
+   "barrier": "fears_side_effects",
+   "type": "communication",
+   "answerable": true,
+   "question": "How should a health worker respond when someone is worried about vaccine side effects?",
+   "relevant_docs": [
+    "cdc-hcp-strong-recommendation",
+    "cdc-hcp-talking-with-parents"
+   ],
+   "evidence": "ADDRESS patient questions|side effects|concerns"
+  },
+  {
+   "id": "S5",
+   "barrier": "fears_side_effects",
+   "type": "facts",
+   "answerable": true,
+   "question": "What should someone do if they have a severe allergic reaction after a flu vaccine?",
+   "relevant_docs": [
+    "cdc-vis-flu-inactivated",
+    "cdc-vis-flu-live",
+    "cdc-flu-vaccine-safety",
+    "cdc-flu-vaccine-key-facts"
+   ],
+   "evidence": "9-1-1|911|allergic reaction"
+  },
+  {
+   "id": "D1",
+   "barrier": "no_doctor_recommendation",
+   "type": "communication",
+   "answerable": true,
+   "question": "What is the SHARE approach to making a strong flu vaccine recommendation?",
+   "relevant_docs": [
+    "cdc-hcp-strong-recommendation"
+   ],
+   "evidence": "HIGHLIGHT your"
+  },
+  {
+   "id": "D2",
+   "barrier": "no_doctor_recommendation",
+   "type": "interventions",
+   "answerable": true,
+   "question": "Do provider reminder systems increase vaccination rates?",
+   "relevant_docs": [
+    "cpstf-provider-reminders",
+    "cpstf-health-care-system-based"
+   ],
+   "evidence": "provider reminder"
+  },
+  {
+   "id": "D3",
+   "barrier": "no_doctor_recommendation",
+   "type": "interventions",
+   "answerable": true,
+   "question": "What are standing orders for vaccination and does the evidence support them?",
+   "relevant_docs": [
+    "cpstf-standing-orders",
+    "cpstf-health-care-system-based"
+   ],
+   "evidence": "standing orders"
+  },
+  {
+   "id": "D4",
+   "barrier": "no_doctor_recommendation",
+   "type": "interventions",
+   "answerable": true,
+   "question": "What does provider assessment and feedback involve and how much does it improve vaccination rates?",
+   "relevant_docs": [
+    "cpstf-provider-assessment-feedback"
+   ],
+   "evidence": "assessment and feedback"
+  },
+  {
+   "id": "D5",
+   "barrier": "no_doctor_recommendation",
+   "type": "communication",
+   "answerable": true,
+   "question": "According to the adult immunization standards, what should every health care professional do at each patient visit?",
+   "relevant_docs": [
+    "cdc-adult-immunization-standards"
+   ],
+   "evidence": "assess|recommend"
+  },
+  {
+   "id": "D6",
+   "barrier": "no_doctor_recommendation",
+   "type": "communication",
+   "answerable": true,
+   "question": "What should a provider do when a patient or parent declines a recommended vaccine?",
+   "relevant_docs": [
+    "cdc-hcp-strong-recommendation",
+    "cdc-hcp-talking-with-parents"
+   ],
+   "evidence": "declines|decline|refus"
+  },
+  {
+   "id": "A1",
+   "barrier": "access_barrier",
+   "type": "interventions",
+   "answerable": true,
+   "question": "Does reducing out-of-pocket costs increase vaccination rates?",
+   "relevant_docs": [
+    "cpstf-reducing-out-of-pocket-costs"
+   ],
+   "evidence": "out.of.pocket"
+  },
+  {
+   "id": "A2",
+   "barrier": "access_barrier",
+   "type": "interventions",
+   "answerable": true,
+   "question": "Does Medicare cover the flu vaccine, and what does the patient pay?",
+   "relevant_docs": [
+    "medicare-flu-shots"
+   ],
+   "evidence": "Part B"
+  },
+  {
+   "id": "A3",
+   "barrier": "access_barrier",
+   "type": "interventions",
+   "answerable": true,
+   "question": "Which children can get vaccines at no cost through the Vaccines for Children program?",
+   "relevant_docs": [
+    "cdc-vfc-parents"
+   ],
+   "evidence": "eligible|no cost"
+  },
+  {
+   "id": "A4",
+   "barrier": "access_barrier",
+   "type": "interventions",
+   "answerable": true,
+   "question": "Are home visits an effective way to increase vaccination rates?",
+   "relevant_docs": [
+    "cpstf-home-visits"
+   ],
+   "evidence": "home visits"
+  },
+  {
+   "id": "A5",
+   "barrier": "access_barrier",
+   "type": "facts",
+   "answerable": true,
+   "question": "Where can someone get a flu vaccine if they do not have a regular doctor?",
+   "relevant_docs": [
+    "cdc-flu-vaccine-key-facts",
+    "medicare-flu-shots"
+   ],
+   "evidence": "pharmacy"
+  },
+  {
+   "id": "A6",
+   "barrier": "access_barrier",
+   "type": "interventions",
+   "answerable": true,
+   "question": "Where can an adult without health insurance get a low-cost or free flu vaccine?",
+   "relevant_docs": [
+    "cdc-adult-vaccines-how-to-pay",
+    "cdc-adult-vaccines-where-to-find"
+   ],
+   "evidence": "health centers?|sliding fee|free and low-cost|pay what you can afford"
+  },
+  {
+   "id": "A7",
+   "barrier": "access_barrier",
+   "type": "interventions",
+   "answerable": true,
+   "question": "Do Marketplace health insurance plans charge a copayment for the flu vaccine?",
+   "relevant_docs": [
+    "cdc-adult-vaccines-how-to-pay"
+   ],
+   "evidence": "copayment|coinsurance"
+  },
+  {
+   "id": "N1",
+   "barrier": "needs_reminder",
+   "type": "interventions",
+   "answerable": true,
+   "question": "Do client reminder and recall systems work, and by how much do they raise vaccination rates?",
+   "relevant_docs": [
+    "cpstf-client-reminders"
+   ],
+   "evidence": "percentage points"
+  },
+  {
+   "id": "N2",
+   "barrier": "needs_reminder",
+   "type": "facts",
+   "answerable": true,
+   "question": "When is the best time of year to get a flu vaccine?",
+   "relevant_docs": [
+    "cdc-flu-vaccine-key-facts",
+    "cdc-who-should-vaccinate",
+    "cdc-hcp-clinical-considerations",
+    "cdc-acip-mmwr-2025-26",
+    "cdc-acip-summary-2025-26",
+    "cdc-flu-65-over",
+    "cdc-flu-pregnancy",
+    "cdc-flu-misconceptions"
+   ],
+   "evidence": "September|October"
+  },
+  {
+   "id": "N3",
+   "barrier": "needs_reminder",
+   "type": "facts",
+   "answerable": true,
+   "question": "Is it too late to get vaccinated once flu season has already started?",
+   "relevant_docs": [
+    "cdc-flu-misconceptions",
+    "cdc-flu-vaccine-key-facts",
+    "cdc-hcp-clinical-considerations",
+    "cdc-acip-mmwr-2025-26",
+    "cdc-who-should-vaccinate"
+   ],
+   "evidence": "too late|as long as|throughout the|still be beneficial|later"
+  },
+  {
+   "id": "N4",
+   "barrier": "needs_reminder",
+   "type": "interventions",
+   "answerable": true,
+   "question": "Which combination of community-based interventions is recommended to increase vaccination?",
+   "relevant_docs": [
+    "cpstf-community-based-combination"
+   ],
+   "evidence": "combination"
+  },
+  {
+   "id": "N5",
+   "barrier": "needs_reminder",
+   "type": "facts",
+   "answerable": true,
+   "question": "Why do people need a flu vaccine every year?",
+   "relevant_docs": [
+    "cdc-flu-misconceptions",
+    "cdc-flu-vaccine-key-facts",
+    "cdc-who-should-vaccinate"
+   ],
+   "evidence": "every year|each year|annual|declines over time"
+  },
+  {
+   "id": "O1",
+   "barrier": null,
+   "type": "facts",
+   "answerable": true,
+   "question": "Who should not receive the nasal spray flu vaccine?",
+   "relevant_docs": [
+    "cdc-who-should-vaccinate",
+    "cdc-vis-flu-live",
+    "cdc-flu-vaccine-key-facts",
+    "cdc-hcp-clinical-considerations",
+    "cdc-acip-mmwr-2025-26",
+    "cdc-acip-summary-2025-26"
+   ],
+   "evidence": "nasal spray|LAIV"
+  },
+  {
+   "id": "O2",
+   "barrier": null,
+   "type": "facts",
+   "answerable": true,
+   "question": "Which flu vaccines are preferentially recommended for people aged 65 and older?",
+   "relevant_docs": [
+    "cdc-flu-65-over",
+    "cdc-hcp-strong-recommendation",
+    "cdc-flu-vaccine-key-facts",
+    "cdc-hcp-clinical-considerations",
+    "cdc-acip-mmwr-2025-26",
+    "cdc-flu-misconceptions",
+    "cdc-who-should-vaccinate",
+    "cdc-acip-summary-2025-26"
+   ],
+   "evidence": "preferentially recommend|high-dose"
+  },
+  {
+   "id": "O3",
+   "barrier": null,
+   "type": "interventions",
+   "answerable": true,
+   "question": "According to the COM-B model, what factors determine whether people get vaccinated?",
+   "relevant_docs": [
+    "who-tip-guide-2019"
+   ],
+   "evidence": "capability|opportunity|motivation"
+  },
+  {
+   "id": "O4",
+   "barrier": null,
+   "type": "facts",
+   "answerable": true,
+   "question": "Who should not get an injectable flu shot, as opposed to the nasal spray vaccine?",
+   "relevant_docs": [
+    "cdc-who-should-vaccinate",
+    "cdc-vis-flu-inactivated",
+    "cdc-acip-mmwr-2025-26",
+    "cdc-acip-summary-2025-26"
+   ],
+   "evidence": "younger than 6 months|severe.*allerg"
+  },
+  {
+   "id": "O5",
+   "barrier": null,
+   "type": "facts",
+   "answerable": true,
+   "question": "Which flu vaccine type is recommended during pregnancy, and which one should pregnant people avoid?",
+   "relevant_docs": [
+    "cdc-flu-pregnancy",
+    "cdc-who-should-vaccinate",
+    "cdc-vis-flu-live",
+    "cdc-flu-vaccine-key-facts",
+    "cdc-acip-mmwr-2025-26",
+    "cdc-acip-summary-2025-26"
+   ],
+   "evidence": "nasal spray|LAIV"
+  },
+  {
+   "id": "C1",
+   "barrier": "fears_side_effects",
+   "type": "facts",
+   "answerable": true,
+   "style": "colloquial",
+   "question": "My arm was sore for a couple of days after my last jab. Is that normal or did something go wrong?",
+   "relevant_docs": [
+    "cdc-flu-vaccine-key-facts",
+    "cdc-flu-misconceptions",
+    "cdc-flu-vaccine-safety",
+    "cdc-flu-vaccine-safety-overview",
+    "cdc-vis-flu-inactivated"
+   ],
+   "evidence": "soreness|sore arm"
+  },
+  {
+   "id": "C2",
+   "barrier": "low_perceived_risk",
+   "type": "communication",
+   "answerable": true,
+   "style": "colloquial",
+   "question": "I'm young and fit and never get sick. Why would I bother with a flu jab?",
+   "relevant_docs": [
+    "cdc-flu-about",
+    "cdc-flu-misconceptions",
+    "cdc-flu-vaccine-key-facts",
+    "cdc-flu-vaccine-benefits",
+    "cdc-who-should-vaccinate",
+    "cdc-adult-vaccination-reasons"
+   ],
+   "evidence": "healthy|serious|anyone"
+  },
+  {
+   "id": "C3",
+   "barrier": "doubts_effectiveness",
+   "type": "communication",
+   "answerable": true,
+   "style": "colloquial",
+   "question": "Half my office had the shot last winter and they all came down with something anyway. So what's the point?",
+   "relevant_docs": [
+    "cdc-flu-misconceptions",
+    "cdc-flu-vaccine-key-facts",
+    "cdc-flu-vaccine-benefits"
+   ],
+   "evidence": "other respiratory viruses|still get sick|severity|less severe"
+  },
+  {
+   "id": "C4",
+   "barrier": "needs_reminder",
+   "type": "interventions",
+   "answerable": true,
+   "style": "colloquial",
+   "question": "People keep meaning to get the shot and then forget. What can a clinic actually do about that?",
+   "relevant_docs": [
+    "cpstf-client-reminders",
+    "cpstf-health-care-system-based",
+    "cpstf-community-based-combination"
+   ],
+   "evidence": "remind"
+  },
+  {
+   "id": "C5",
+   "barrier": "no_doctor_recommendation",
+   "type": "communication",
+   "answerable": true,
+   "style": "colloquial",
+   "question": "My GP has never once brought up the flu vaccine with me. Does it matter whether a doctor recommends it?",
+   "relevant_docs": [
+    "cdc-hcp-strong-recommendation",
+    "cdc-adult-immunization-standards",
+    "cdc-hcp-talking-with-parents"
+   ],
+   "evidence": "recommend"
+  },
+  {
+   "id": "C6",
+   "barrier": "access_barrier",
+   "type": "interventions",
+   "answerable": true,
+   "style": "colloquial",
+   "question": "I don't have health insurance, can I still get a flu shot for free?",
+   "relevant_docs": [
+    "cdc-adult-vaccines-how-to-pay",
+    "cdc-adult-vaccines-where-to-find"
+   ],
+   "evidence": "health centers?|sliding fee|free and low-cost|pay what you can afford"
+  },
+  {
+   "id": "U1",
+   "barrier": null,
+   "type": "facts",
+   "answerable": false,
+   "question": "What is the recommended oseltamivir dose in milligrams for treating flu in adults?",
+   "relevant_docs": [],
+   "evidence": null
+  },
+  {
+   "id": "U2",
+   "barrier": null,
+   "type": "interventions",
+   "answerable": false,
+   "question": "How much does a flu shot cost at a retail pharmacy for someone without insurance?",
+   "relevant_docs": [],
+   "evidence": null
+  },
+  {
+   "id": "U3",
+   "barrier": null,
+   "type": "facts",
+   "answerable": false,
+   "question": "What percentage of adults in Malaysia received a flu vaccine in 2023?",
+   "relevant_docs": [],
+   "evidence": null
+  },
+  {
+   "id": "U4",
+   "barrier": null,
+   "type": "facts",
+   "answerable": false,
+   "question": "At what age is the shingles vaccine recommended and how many doses are needed?",
+   "relevant_docs": [],
+   "evidence": null
+  },
+  {
+   "id": "U5",
+   "barrier": null,
+   "type": "facts",
+   "answerable": false,
+   "question": "Who won the football World Cup in 2022?",
+   "relevant_docs": [],
+   "evidence": null
+  }
+ ]
+}

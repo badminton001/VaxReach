@@ -1,0 +1,902 @@
+{
+  "built_on": "2026-11-19",
+  "chunking": {
+    "name": "structure-200",
+    "strategy": "structure",
+    "target_words": 200,
+    "overlap_words": 30,
+    "heading_context": true
+  },
+  "embedding": {
+    "provider": "dashscope",
+    "model": "text-embedding-v4",
+    "dimensions": 1024
+  },
+  "categories": {
+    "vaccine_facts": "Vaccine facts: effectiveness, safety, who should be vaccinated",
+    "communication": "Communication: how to respond to specific concerns",
+    "interventions": "Interventions: reminders, recall, reducing access barriers"
+  },
+  "document_count": 38,
+  "documents": [
+    {
+      "doc_id": "cdc-flu-vaccine-key-facts",
+      "title": "Key Facts About Seasonal Flu Vaccine",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/flu/vaccines/keyfacts.html",
+      "category": "vaccine_facts",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "doubts_effectiveness",
+        "low_perceived_risk",
+        "fears_side_effects",
+        "access_barrier",
+        "needs_reminder"
+      ],
+      "chunks": 20
+    },
+    {
+      "doc_id": "cdc-flu-misconceptions",
+      "title": "Misconceptions About Seasonal Flu and Flu Vaccines",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/flu/prevention/misconceptions.html",
+      "category": "communication",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "doubts_effectiveness",
+        "low_perceived_risk",
+        "fears_side_effects"
+      ],
+      "chunks": 12
+    },
+    {
+      "doc_id": "cdc-who-should-vaccinate",
+      "title": "Who Needs a Flu Vaccine",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/flu/vaccines/vaccinations.html",
+      "category": "vaccine_facts",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "low_perceived_risk",
+        "needs_reminder"
+      ],
+      "chunks": 9
+    },
+    {
+      "doc_id": "cdc-flu-vaccine-safety",
+      "title": "Influenza (Flu) Vaccine Safety",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/vaccine-safety/vaccines/flu.html",
+      "category": "vaccine_facts",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "fears_side_effects"
+      ],
+      "chunks": 8
+    },
+    {
+      "doc_id": "cdc-flu-vaccine-safety-overview",
+      "title": "Flu Vaccine Safety",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/flu/vaccine-safety/index.html",
+      "category": "vaccine_facts",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "fears_side_effects"
+      ],
+      "chunks": 7
+    },
+    {
+      "doc_id": "cdc-flu-gbs",
+      "title": "Guillain-Barré Syndrome and Flu Vaccine",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/flu/vaccine-safety/guillainbarre.html",
+      "category": "vaccine_facts",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "fears_side_effects"
+      ],
+      "chunks": 3
+    },
+    {
+      "doc_id": "cdc-flu-vaccine-benefits",
+      "title": "Benefits of Flu Vaccination",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/flu-vaccines-work/benefits/index.html",
+      "category": "vaccine_facts",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "doubts_effectiveness",
+        "low_perceived_risk"
+      ],
+      "chunks": 10
+    },
+    {
+      "doc_id": "cdc-flu-vaccine-effectiveness",
+      "title": "CDC Seasonal Flu Vaccine Effectiveness Studies",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/flu-vaccines-work/php/effectiveness-studies/index.html",
+      "category": "vaccine_facts",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "doubts_effectiveness"
+      ],
+      "chunks": 5
+    },
+    {
+      "doc_id": "cdc-flu-high-risk",
+      "title": "People at Increased Risk for Flu Complications",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/flu/highrisk/index.htm",
+      "category": "vaccine_facts",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "low_perceived_risk"
+      ],
+      "chunks": 5
+    },
+    {
+      "doc_id": "cdc-flu-65-over",
+      "title": "Flu and People 65 Years and Older",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/flu/highrisk/65over.htm",
+      "category": "vaccine_facts",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "low_perceived_risk",
+        "doubts_effectiveness"
+      ],
+      "chunks": 6
+    },
+    {
+      "doc_id": "cdc-flu-pregnancy",
+      "title": "Flu & Pregnancy",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/flu/highrisk/pregnant.htm",
+      "category": "vaccine_facts",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "low_perceived_risk",
+        "fears_side_effects"
+      ],
+      "chunks": 4
+    },
+    {
+      "doc_id": "cdc-flu-children-parents",
+      "title": "Parents: Help Children Fight Flu",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/flu/highrisk/parents.htm",
+      "category": "vaccine_facts",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "low_perceived_risk"
+      ],
+      "chunks": 2
+    },
+    {
+      "doc_id": "cdc-flu-season-2026-2027",
+      "title": "2026-2027 Flu Season",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/flu/season/2026-2027.html",
+      "category": "vaccine_facts",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "needs_reminder"
+      ],
+      "chunks": 3
+    },
+    {
+      "doc_id": "cdc-hcp-strong-recommendation",
+      "title": "Talking About Influenza Vaccination (making a strong vaccine recommendation)",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/flu/hcp/vax-summary/flu-vaccine-recommendation.html",
+      "category": "communication",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "no_doctor_recommendation",
+        "doubts_effectiveness",
+        "fears_side_effects"
+      ],
+      "chunks": 8
+    },
+    {
+      "doc_id": "cdc-hcp-clinical-considerations",
+      "title": "Interim Clinical Considerations for the Use of Seasonal Influenza Vaccines in the United States",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/flu/hcp/vax-summary/seasonal-influenza-vaccines.html",
+      "category": "vaccine_facts",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "needs_reminder",
+        "fears_side_effects"
+      ],
+      "chunks": 48
+    },
+    {
+      "doc_id": "cdc-vis-flu-inactivated",
+      "title": "Vaccine Information Statement: Influenza (Flu) Vaccine (Inactivated or Recombinant)",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/vaccines/hcp/current-vis/downloads/flu.pdf",
+      "category": "vaccine_facts",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "pdf",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "fears_side_effects",
+        "low_perceived_risk"
+      ],
+      "chunks": 6
+    },
+    {
+      "doc_id": "cdc-vis-flu-live",
+      "title": "Vaccine Information Statement: Influenza (Flu) Vaccine (Live, Intranasal)",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/vaccines/hcp/current-vis/downloads/flulive.pdf",
+      "category": "vaccine_facts",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "pdf",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "fears_side_effects",
+        "low_perceived_risk"
+      ],
+      "chunks": 7
+    },
+    {
+      "doc_id": "cdc-acip-mmwr-2025-26",
+      "title": "Prevention and Control of Seasonal Influenza with Vaccines: Recommendations of the ACIP - United States, 2025-26 Influenza Season (MMWR 74(32))",
+      "publisher": "CDC / ACIP",
+      "url": "https://www.cdc.gov/mmwr/volumes/74/wr/pdfs/mm7432a2-H.pdf",
+      "category": "vaccine_facts",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "pdf",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "needs_reminder",
+        "fears_side_effects"
+      ],
+      "chunks": 38
+    },
+    {
+      "doc_id": "cdc-acip-summary-2025-26",
+      "title": "Prevention and Control of Seasonal Influenza with Vaccines: Summary of Recommendations, 2025-26",
+      "publisher": "CDC / ACIP",
+      "url": "https://www.cdc.gov/flu/media/pdfs/2025-2026-summary-of-recommendations.pdf",
+      "category": "vaccine_facts",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "pdf",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "needs_reminder",
+        "fears_side_effects"
+      ],
+      "chunks": 23
+    },
+    {
+      "doc_id": "cpstf-client-reminders",
+      "title": "Increasing Appropriate Vaccination: Client Reminder and Recall Systems",
+      "publisher": "Community Preventive Services Task Force (The Community Guide)",
+      "url": "https://www.thecommunityguide.org/media/pdf/Vaccination-Client-Reminders.pdf",
+      "category": "interventions",
+      "license": "US Government work (CPSTF/CDC), public domain per site policy; original site unreachable from the build network, fetched from the Internet Archive snapshot of the same URL",
+      "format": "pdf",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "needs_reminder"
+      ],
+      "chunks": 5
+    },
+    {
+      "doc_id": "cpstf-provider-reminders",
+      "title": "Increasing Appropriate Vaccination: Provider Reminders",
+      "publisher": "Community Preventive Services Task Force (The Community Guide)",
+      "url": "https://www.thecommunityguide.org/media/pdf/Vaccination-Provider-Reminders.pdf",
+      "category": "interventions",
+      "license": "US Government work (CPSTF/CDC), public domain per site policy; original site unreachable from the build network, fetched from the Internet Archive snapshot of the same URL",
+      "format": "pdf",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "no_doctor_recommendation"
+      ],
+      "chunks": 4
+    },
+    {
+      "doc_id": "cpstf-standing-orders",
+      "title": "Increasing Appropriate Vaccination: Standing Orders",
+      "publisher": "Community Preventive Services Task Force (The Community Guide)",
+      "url": "https://www.thecommunityguide.org/media/pdf/Vaccination-Standing-Orders.pdf",
+      "category": "interventions",
+      "license": "US Government work (CPSTF/CDC), public domain per site policy; original site unreachable from the build network, fetched from the Internet Archive snapshot of the same URL",
+      "format": "pdf",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "no_doctor_recommendation",
+        "access_barrier"
+      ],
+      "chunks": 6
+    },
+    {
+      "doc_id": "cpstf-reducing-out-of-pocket-costs",
+      "title": "Increasing Appropriate Vaccination: Reducing Client Out-of-Pocket Costs",
+      "publisher": "Community Preventive Services Task Force (The Community Guide)",
+      "url": "https://www.thecommunityguide.org/media/pdf/Vaccination-Reducing-Out-of-Pocket-Costs.pdf",
+      "category": "interventions",
+      "license": "US Government work (CPSTF/CDC), public domain per site policy; original site unreachable from the build network, fetched from the Internet Archive snapshot of the same URL",
+      "format": "pdf",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "access_barrier"
+      ],
+      "chunks": 5
+    },
+    {
+      "doc_id": "cpstf-health-care-system-based",
+      "title": "Increasing Appropriate Vaccination: Health Care System-Based Interventions Implemented in Combination",
+      "publisher": "Community Preventive Services Task Force (The Community Guide)",
+      "url": "https://www.thecommunityguide.org/media/pdf/Vaccination-Health-Care-System-Based.pdf",
+      "category": "interventions",
+      "license": "US Government work (CPSTF/CDC), public domain per site policy; original site unreachable from the build network, fetched from the Internet Archive snapshot of the same URL",
+      "format": "pdf",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "no_doctor_recommendation",
+        "needs_reminder"
+      ],
+      "chunks": 9
+    },
+    {
+      "doc_id": "cpstf-home-visits",
+      "title": "Vaccination: Home Visits",
+      "publisher": "Community Preventive Services Task Force (The Community Guide)",
+      "url": "https://www.thecommunityguide.org/findings/vaccination-programs-home-visits-increase-vaccination-rates.html",
+      "category": "interventions",
+      "license": "US Government work (CPSTF/CDC), public domain per site policy; original site unreachable from the build network, fetched from the Internet Archive snapshot of the same URL",
+      "format": "html",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "access_barrier"
+      ],
+      "chunks": 4
+    },
+    {
+      "doc_id": "who-tip-guide-2019",
+      "title": "TIP: Tailoring Immunization Programmes",
+      "publisher": "WHO Regional Office for Europe",
+      "url": "https://iris.who.int/handle/10665/329448",
+      "category": "interventions",
+      "license": "CC BY-NC-SA 3.0 IGO (stated on the copyright page of the document)",
+      "format": "pdf",
+      "retrieved": "2026-11-16",
+      "barrier_codes": [
+        "doubts_effectiveness",
+        "low_perceived_risk",
+        "fears_side_effects",
+        "access_barrier"
+      ],
+      "chunks": 63
+    },
+    {
+      "doc_id": "cdc-hcp-talking-with-parents",
+      "title": "Talking with Parents about Vaccines",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/vaccines-children/hcp/conversation-tips/index.html",
+      "category": "communication",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-17",
+      "barrier_codes": [
+        "fears_side_effects",
+        "doubts_effectiveness",
+        "no_doctor_recommendation"
+      ],
+      "chunks": 7
+    },
+    {
+      "doc_id": "cdc-adult-immunization-standards",
+      "title": "Adult Immunization Standards",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/vaccines-adults/hcp/imz-standards/index.html",
+      "category": "communication",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-17",
+      "barrier_codes": [
+        "no_doctor_recommendation"
+      ],
+      "chunks": 4
+    },
+    {
+      "doc_id": "cdc-adult-vaccination-reasons",
+      "title": "5 Reasons It Is Important for Adults to Get Vaccinated",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/vaccines-adults/reasons/index.html",
+      "category": "communication",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-17",
+      "barrier_codes": [
+        "low_perceived_risk",
+        "doubts_effectiveness"
+      ],
+      "chunks": 6
+    },
+    {
+      "doc_id": "cdc-flu-about",
+      "title": "About Influenza",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/flu/about/index.html",
+      "category": "vaccine_facts",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-17",
+      "barrier_codes": [
+        "low_perceived_risk"
+      ],
+      "chunks": 8
+    },
+    {
+      "doc_id": "cdc-flu-burden-2024-25",
+      "title": "2024-2025 Influenza Season Summary: Severity, Disease Burden, and Burden Prevented by Vaccination",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/flu-burden/php/data-vis-vac/2024-2025-prevented.html",
+      "category": "vaccine_facts",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-17",
+      "barrier_codes": [
+        "low_perceived_risk",
+        "doubts_effectiveness"
+      ],
+      "chunks": 8
+    },
+    {
+      "doc_id": "cdc-vfc-parents",
+      "title": "Vaccines for Children (VFC) Program: Information for Parents",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/vaccines-for-children/vfc-information-for-parents/index.html",
+      "category": "interventions",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-17",
+      "barrier_codes": [
+        "access_barrier"
+      ],
+      "chunks": 5
+    },
+    {
+      "doc_id": "medicare-flu-shots",
+      "title": "Medicare Coverage: Flu Shots",
+      "publisher": "Centers for Medicare & Medicaid Services (Medicare.gov)",
+      "url": "https://www.medicare.gov/coverage/flu-vaccines",
+      "category": "interventions",
+      "license": "US Government work, public domain (Medicare.gov, a federal government website)",
+      "format": "html",
+      "retrieved": "2026-11-17",
+      "barrier_codes": [
+        "access_barrier"
+      ],
+      "chunks": 1
+    },
+    {
+      "doc_id": "cpstf-provider-assessment-feedback",
+      "title": "Vaccination: Provider Assessment and Feedback",
+      "publisher": "Community Preventive Services Task Force (The Community Guide)",
+      "url": "https://www.thecommunityguide.org/findings/vaccination-programs-provider-assessment-and-feedback.html",
+      "category": "interventions",
+      "license": "US Government work (CPSTF/CDC), public domain per site policy; original site unreachable from the build network, fetched from the Internet Archive snapshot of the same URL",
+      "format": "html",
+      "retrieved": "2026-11-17",
+      "barrier_codes": [
+        "no_doctor_recommendation"
+      ],
+      "chunks": 3
+    },
+    {
+      "doc_id": "cpstf-community-based-combination",
+      "title": "Vaccination Programs: Community-Based Interventions Implemented in Combination",
+      "publisher": "Community Preventive Services Task Force (The Community Guide)",
+      "url": "https://www.thecommunityguide.org/findings/vaccination-programs-community-based-interventions-implemented-combination.html",
+      "category": "interventions",
+      "license": "US Government work (CPSTF/CDC), public domain per site policy; original site unreachable from the build network, fetched from the Internet Archive snapshot of the same URL",
+      "format": "html",
+      "retrieved": "2026-11-17",
+      "barrier_codes": [
+        "access_barrier",
+        "needs_reminder"
+      ],
+      "chunks": 6
+    },
+    {
+      "doc_id": "cpstf-clinic-based-client-education",
+      "title": "Vaccination: Clinic-Based Client Education",
+      "publisher": "Community Preventive Services Task Force (The Community Guide)",
+      "url": "https://www.thecommunityguide.org/findings/vaccination-programs-clinic-based-client-education-when-used-alone.html",
+      "category": "interventions",
+      "license": "US Government work (CPSTF/CDC), public domain per site policy; original site unreachable from the build network, fetched from the Internet Archive snapshot of the same URL",
+      "format": "html",
+      "retrieved": "2026-11-17",
+      "barrier_codes": [
+        "doubts_effectiveness",
+        "low_perceived_risk"
+      ],
+      "chunks": 2
+    },
+    {
+      "doc_id": "cdc-adult-vaccines-how-to-pay",
+      "title": "How to Pay for Adult Vaccines",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/vaccines-adults/recommended-vaccines/how-to-pay-adult-vaccines.html",
+      "category": "interventions",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-18",
+      "barrier_codes": [
+        "access_barrier"
+      ],
+      "chunks": 3
+    },
+    {
+      "doc_id": "cdc-adult-vaccines-where-to-find",
+      "title": "Where to Find Vaccines",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/vaccines-adults/recommended-vaccines/vaccine-planning.html",
+      "category": "interventions",
+      "license": "US Government work, public domain (CDC content is free to reuse with attribution)",
+      "format": "html",
+      "retrieved": "2026-11-18",
+      "barrier_codes": [
+        "access_barrier"
+      ],
+      "chunks": 3
+    }
+  ],
+  "parsing": [
+    {
+      "doc_id": "cdc-flu-vaccine-key-facts",
+      "raw_words": 3006,
+      "clean_words": 2712,
+      "sections": 22,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 20
+    },
+    {
+      "doc_id": "cdc-flu-misconceptions",
+      "raw_words": 1583,
+      "clean_words": 1392,
+      "sections": 14,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 12
+    },
+    {
+      "doc_id": "cdc-who-should-vaccinate",
+      "raw_words": 1447,
+      "clean_words": 1112,
+      "sections": 9,
+      "duplicate_paragraphs_removed": 4,
+      "chunks": 9
+    },
+    {
+      "doc_id": "cdc-flu-vaccine-safety",
+      "raw_words": 2431,
+      "clean_words": 1240,
+      "sections": 19,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 8
+    },
+    {
+      "doc_id": "cdc-flu-vaccine-safety-overview",
+      "raw_words": 1007,
+      "clean_words": 835,
+      "sections": 10,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 7
+    },
+    {
+      "doc_id": "cdc-flu-gbs",
+      "raw_words": 480,
+      "clean_words": 398,
+      "sections": 5,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 3
+    },
+    {
+      "doc_id": "cdc-flu-vaccine-benefits",
+      "raw_words": 1759,
+      "clean_words": 1369,
+      "sections": 9,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 10
+    },
+    {
+      "doc_id": "cdc-flu-vaccine-effectiveness",
+      "raw_words": 1475,
+      "clean_words": 848,
+      "sections": 5,
+      "duplicate_paragraphs_removed": 2,
+      "chunks": 5
+    },
+    {
+      "doc_id": "cdc-flu-high-risk",
+      "raw_words": 710,
+      "clean_words": 553,
+      "sections": 7,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 5
+    },
+    {
+      "doc_id": "cdc-flu-65-over",
+      "raw_words": 993,
+      "clean_words": 717,
+      "sections": 8,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 6
+    },
+    {
+      "doc_id": "cdc-flu-pregnancy",
+      "raw_words": 641,
+      "clean_words": 498,
+      "sections": 7,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 4
+    },
+    {
+      "doc_id": "cdc-flu-children-parents",
+      "raw_words": 439,
+      "clean_words": 218,
+      "sections": 2,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 2
+    },
+    {
+      "doc_id": "cdc-flu-season-2026-2027",
+      "raw_words": 475,
+      "clean_words": 322,
+      "sections": 3,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 3
+    },
+    {
+      "doc_id": "cdc-hcp-strong-recommendation",
+      "raw_words": 1264,
+      "clean_words": 1059,
+      "sections": 5,
+      "duplicate_paragraphs_removed": 3,
+      "chunks": 8
+    },
+    {
+      "doc_id": "cdc-hcp-clinical-considerations",
+      "raw_words": 8982,
+      "clean_words": 7032,
+      "sections": 24,
+      "duplicate_paragraphs_removed": 15,
+      "chunks": 48
+    },
+    {
+      "doc_id": "cdc-vis-flu-inactivated",
+      "raw_words": 874,
+      "clean_words": 766,
+      "sections": 7,
+      "duplicate_paragraphs_removed": 0,
+      "pages": 2,
+      "chunks": 6
+    },
+    {
+      "doc_id": "cdc-vis-flu-live",
+      "raw_words": 1029,
+      "clean_words": 914,
+      "sections": 7,
+      "duplicate_paragraphs_removed": 0,
+      "pages": 2,
+      "chunks": 7
+    },
+    {
+      "doc_id": "cdc-acip-mmwr-2025-26",
+      "raw_words": 6979,
+      "clean_words": 5368,
+      "sections": 9,
+      "duplicate_paragraphs_removed": 5,
+      "pages": 8,
+      "chunks": 38
+    },
+    {
+      "doc_id": "cdc-acip-summary-2025-26",
+      "raw_words": 2884,
+      "clean_words": 2699,
+      "sections": 16,
+      "duplicate_paragraphs_removed": 7,
+      "pages": 4,
+      "chunks": 23
+    },
+    {
+      "doc_id": "cpstf-client-reminders",
+      "raw_words": 767,
+      "clean_words": 665,
+      "sections": 6,
+      "duplicate_paragraphs_removed": 0,
+      "pages": 2,
+      "chunks": 5
+    },
+    {
+      "doc_id": "cpstf-provider-reminders",
+      "raw_words": 677,
+      "clean_words": 578,
+      "sections": 5,
+      "duplicate_paragraphs_removed": 0,
+      "pages": 2,
+      "chunks": 4
+    },
+    {
+      "doc_id": "cpstf-standing-orders",
+      "raw_words": 1015,
+      "clean_words": 850,
+      "sections": 6,
+      "duplicate_paragraphs_removed": 0,
+      "pages": 3,
+      "chunks": 6
+    },
+    {
+      "doc_id": "cpstf-reducing-out-of-pocket-costs",
+      "raw_words": 747,
+      "clean_words": 645,
+      "sections": 6,
+      "duplicate_paragraphs_removed": 0,
+      "pages": 2,
+      "chunks": 5
+    },
+    {
+      "doc_id": "cpstf-health-care-system-based",
+      "raw_words": 1269,
+      "clean_words": 1132,
+      "sections": 6,
+      "duplicate_paragraphs_removed": 0,
+      "pages": 4,
+      "chunks": 9
+    },
+    {
+      "doc_id": "cpstf-home-visits",
+      "raw_words": 756,
+      "clean_words": 513,
+      "sections": 8,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 4
+    },
+    {
+      "doc_id": "who-tip-guide-2019",
+      "raw_words": 9770,
+      "clean_words": 9381,
+      "sections": 11,
+      "duplicate_paragraphs_removed": 0,
+      "pages": 31,
+      "chunks": 63
+    },
+    {
+      "doc_id": "cdc-hcp-talking-with-parents",
+      "raw_words": 1007,
+      "clean_words": 887,
+      "sections": 8,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 7
+    },
+    {
+      "doc_id": "cdc-adult-immunization-standards",
+      "raw_words": 688,
+      "clean_words": 504,
+      "sections": 3,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 4
+    },
+    {
+      "doc_id": "cdc-adult-vaccination-reasons",
+      "raw_words": 848,
+      "clean_words": 649,
+      "sections": 6,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 6
+    },
+    {
+      "doc_id": "cdc-flu-about",
+      "raw_words": 1377,
+      "clean_words": 923,
+      "sections": 14,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 8
+    },
+    {
+      "doc_id": "cdc-flu-burden-2024-25",
+      "raw_words": 1360,
+      "clean_words": 1106,
+      "sections": 5,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 8
+    },
+    {
+      "doc_id": "cdc-vfc-parents",
+      "raw_words": 1079,
+      "clean_words": 663,
+      "sections": 8,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 5
+    },
+    {
+      "doc_id": "medicare-flu-shots",
+      "raw_words": 315,
+      "clean_words": 167,
+      "sections": 6,
+      "duplicate_paragraphs_removed": 1,
+      "chunks": 1
+    },
+    {
+      "doc_id": "cpstf-provider-assessment-feedback",
+      "raw_words": 542,
+      "clean_words": 367,
+      "sections": 8,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 3
+    },
+    {
+      "doc_id": "cpstf-community-based-combination",
+      "raw_words": 771,
+      "clean_words": 562,
+      "sections": 8,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 6
+    },
+    {
+      "doc_id": "cpstf-clinic-based-client-education",
+      "raw_words": 414,
+      "clean_words": 318,
+      "sections": 8,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 2
+    },
+    {
+      "doc_id": "cdc-adult-vaccines-how-to-pay",
+      "raw_words": 496,
+      "clean_words": 397,
+      "sections": 6,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 3
+    },
+    {
+      "doc_id": "cdc-adult-vaccines-where-to-find",
+      "raw_words": 368,
+      "clean_words": 308,
+      "sections": 4,
+      "duplicate_paragraphs_removed": 0,
+      "chunks": 3
+    }
+  ],
+  "build_id": "64fbffd5b1c3979b",
+  "chunk_count": 376,
+  "embeddings_sha256": "4fa7ab1972b9d887ab7a5cf07f635cf6f3135c51758f7fb842090b04d9e96f24"
+}

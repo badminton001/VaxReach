@@ -1,0 +1,93 @@
+{
+  "prediction_id": "pred_e2f52c08e5cb4211",
+  "probability": 0.2959,
+  "label": "unlikely_to_vaccinate",
+  "risk_tier": "high_priority",
+  "threshold": 0.6,
+  "top_factors": [
+    {
+      "feature": "doctor_recc_seasonal",
+      "label": "A doctor recommended the seasonal flu vaccine",
+      "value": 1,
+      "contribution": 0.6924,
+      "direction": "increases",
+      "actionable": true,
+      "barrier_code": null
+    },
+    {
+      "feature": "opinion_seas_sick_from_vacc",
+      "label": "Worry about getting sick from the seasonal flu vaccine",
+      "value": 5,
+      "contribution": -0.5582,
+      "direction": "decreases",
+      "actionable": true,
+      "barrier_code": "fears_side_effects"
+    },
+    {
+      "feature": "opinion_seas_risk",
+      "label": "Opinion: risk of getting sick with seasonal flu without the vaccine",
+      "value": 2,
+      "contribution": -0.5326,
+      "direction": "decreases",
+      "actionable": true,
+      "barrier_code": "low_perceived_risk"
+    },
+    {
+      "feature": "race",
+      "label": "Race / ethnicity",
+      "value": "Black",
+      "contribution": -0.2961,
+      "direction": "decreases",
+      "actionable": false,
+      "barrier_code": null
+    },
+    {
+      "feature": "opinion_seas_vacc_effective",
+      "label": "Opinion: how effective is the seasonal flu vaccine",
+      "value": 4,
+      "contribution": -0.2905,
+      "direction": "decreases",
+      "actionable": true,
+      "barrier_code": "doubts_effectiveness"
+    }
+  ],
+  "barriers": [
+    "fears_side_effects",
+    "low_perceived_risk",
+    "doubts_effectiveness"
+  ],
+  "barrier_details": [
+    {
+      "code": "fears_side_effects",
+      "label": "Worried about getting sick from the vaccine",
+      "question": "opinion_seas_sick_from_vacc",
+      "value": 5,
+      "contribution": -0.5582
+    },
+    {
+      "code": "low_perceived_risk",
+      "label": "Feels at low risk from flu",
+      "question": "opinion_seas_risk",
+      "value": 2,
+      "contribution": -0.5326
+    },
+    {
+      "code": "doubts_effectiveness",
+      "label": "Doubts that the vaccine works",
+      "question": "opinion_seas_vacc_effective",
+      "value": 4,
+      "contribution": -0.2905
+    }
+  ],
+  "persona": {
+    "id": 2,
+    "name": "Worried but Wary",
+    "description": "Feels at risk from flu, takes precautions and believes the vaccine works, but is worried about getting sick from the vaccine itself.",
+    "outreach_tone": "Acknowledge the concern; explain that the flu shot cannot cause flu and what the common mild side effects are; reassure with safety data.",
+    "primary_barrier": "fears_side_effects"
+  },
+  "input_completeness": 1.0,
+  "warnings": [],
+  "base_value": -0.1882,
+  "model_version": "seasonal-lgbm-1.1.0"
+}

@@ -1,0 +1,94 @@
+{
+  "version": "1.0",
+  "description": "Fixed vocabulary of vaccination barriers. A barrier is assigned to a prediction when the listed question was answered, the answer satisfies `barrier_when`, and the question's SHAP contribution lowers the predicted probability of vaccinating. Only actionable questions map to a barrier; everything else (demographics, unanswered questions) is background that is shown but never drives retrieval.",
+  "fallback_code": "needs_reminder",
+  "barriers": [
+    {
+      "code": "doubts_effectiveness",
+      "label": "Doubts that the vaccine works",
+      "description": "The resident does not believe the seasonal flu vaccine is effective, is unsure, or is only partly convinced (any answer short of \"very effective\").",
+      "question": "opinion_seas_vacc_effective",
+      "barrier_when": {"op": "<=", "value": 4},
+      "kb_categories": ["vaccine_facts", "communication"],
+      "retrieval_hints": [
+        "how effective is the seasonal flu vaccine",
+        "benefits of flu vaccination even when the match is imperfect",
+        "responding to the belief that the flu shot does not work"
+      ]
+    },
+    {
+      "code": "low_perceived_risk",
+      "label": "Feels at low risk from flu",
+      "description": "The resident thinks they are unlikely to get sick with flu without the vaccine.",
+      "question": "opinion_seas_risk",
+      "barrier_when": {"op": "<=", "value": 2},
+      "kb_categories": ["vaccine_facts", "communication"],
+      "retrieval_hints": [
+        "burden of seasonal flu illness hospitalisation and death",
+        "who is at higher risk of serious flu complications",
+        "why healthy adults should get a flu vaccine"
+      ]
+    },
+    {
+      "code": "fears_side_effects",
+      "label": "Worried about getting sick from the vaccine",
+      "description": "The resident is worried that the flu vaccine itself will make them ill.",
+      "question": "opinion_seas_sick_from_vacc",
+      "barrier_when": {"op": ">=", "value": 4},
+      "kb_categories": ["vaccine_facts", "communication"],
+      "retrieval_hints": [
+        "can the flu shot give you the flu",
+        "flu vaccine safety and common side effects",
+        "addressing concerns about vaccine side effects"
+      ]
+    },
+    {
+      "code": "no_doctor_recommendation",
+      "label": "No recommendation from a doctor",
+      "description": "No doctor or other health professional has recommended the seasonal flu vaccine to the resident.",
+      "question": "doctor_recc_seasonal",
+      "barrier_when": {"op": "==", "value": 0},
+      "kb_categories": ["communication", "interventions"],
+      "retrieval_hints": [
+        "how to make a strong flu vaccine recommendation",
+        "provider recommendation and reminder interventions to increase vaccination",
+        "standing orders and provider assessment and feedback"
+      ]
+    },
+    {
+      "code": "access_barrier",
+      "label": "Cost or access barrier",
+      "description": "The resident has no health insurance, so cost and access to a vaccination site are likely obstacles.",
+      "question": "health_insurance",
+      "barrier_when": {"op": "==", "value": 0},
+      "kb_categories": ["interventions"],
+      "retrieval_hints": [
+        "reducing out-of-pocket costs for vaccination",
+        "free or low-cost flu vaccine and where to get vaccinated",
+        "expanding access to vaccination in community settings home visits"
+      ]
+    },
+    {
+      "code": "needs_reminder",
+      "label": "Needs a prompt",
+      "description": "No specific attitude or access barrier stands out. Fallback: the resident most likely needs a reminder and a convenient opportunity.",
+      "question": null,
+      "barrier_when": null,
+      "kb_categories": ["interventions"],
+      "retrieval_hints": [
+        "client reminder and recall systems for vaccination",
+        "making vaccination convenient",
+        "when to get the flu vaccine"
+      ]
+    }
+  ],
+  "background_questions": {
+    "description": "Questions that influence the prediction but are not something outreach can change. They may be displayed as context but never become talking points.",
+    "questions": [
+      "age_group", "education", "income_poverty", "race", "sex", "marital_status", "rent_or_own",
+      "employment_status", "census_msa", "household_adults", "household_children",
+      "chronic_med_condition", "child_under_6_months", "health_worker",
+      "protective_behaviors", "unanswered_questions"
+    ]
+  }
+}

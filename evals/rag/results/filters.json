@@ -1,0 +1,40 @@
+{
+  "questions": 38,
+  "method": "vector",
+  "chunking": "structure-200",
+  "summary": [
+    {
+      "barrier_filter": "none",
+      "hit@1": 0.974,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 0.982,
+      "recall@5": 0.762,
+      "precision@5": 0.747,
+      "passage_hit@5": 0.974,
+      "passage_mrr": 0.947
+    },
+    {
+      "barrier_filter": "categories",
+      "hit@1": 0.895,
+      "hit@3": 0.921,
+      "hit@5": 0.921,
+      "mrr": 0.904,
+      "recall@5": 0.707,
+      "precision@5": 0.711,
+      "passage_hit@5": 0.895,
+      "passage_mrr": 0.868
+    },
+    {
+      "barrier_filter": "tags",
+      "hit@1": 0.974,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr": 0.987,
+      "recall@5": 0.775,
+      "precision@5": 0.816,
+      "passage_hit@5": 0.974,
+      "passage_mrr": 0.952
+    }
+  ]
+}

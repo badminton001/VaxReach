@@ -1,0 +1,76 @@
+{
+  "method": "KMeans on median-imputed, standardised features",
+  "n_personas": 4,
+  "features": [
+    "opinion_seas_vacc_effective",
+    "opinion_seas_risk",
+    "opinion_seas_sick_from_vacc",
+    "behavior_count"
+  ],
+  "seed": 42,
+  "fitted_on": "data/processed/train.csv",
+  "fitted_at": "2026-11-19",
+  "sklearn_version": "1.9.1",
+  "personas": [
+    {
+      "id": 0,
+      "name": "Vaccine Skeptic",
+      "description": "Doubts that the seasonal flu vaccine works and sees little personal risk from flu. The least vaccinated group.",
+      "outreach_tone": "Lead with evidence on vaccine effectiveness from a trusted clinician; listen first, avoid pressure, correct misconceptions respectfully.",
+      "primary_barrier": "doubts_effectiveness",
+      "train_share": 0.1442,
+      "train_seasonal_vaccine_rate": 0.1571,
+      "feature_means": {
+        "opinion_seas_vacc_effective": 1.842,
+        "opinion_seas_risk": 1.794,
+        "opinion_seas_sick_from_vacc": 2.057,
+        "behavior_count": 2.405
+      }
+    },
+    {
+      "id": 1,
+      "name": "Complacent Believer",
+      "description": "Accepts that the vaccine works and is not afraid of it, but feels flu is not a real threat to them. The largest group.",
+      "outreach_tone": "Make the risk personal and concrete (who gets seriously ill, protecting family); make getting vaccinated as convenient as possible.",
+      "primary_barrier": "low_perceived_risk",
+      "train_share": 0.3933,
+      "train_seasonal_vaccine_rate": 0.3817,
+      "feature_means": {
+        "opinion_seas_vacc_effective": 4.298,
+        "opinion_seas_risk": 1.657,
+        "opinion_seas_sick_from_vacc": 1.426,
+        "behavior_count": 2.757
+      }
+    },
+    {
+      "id": 2,
+      "name": "Worried but Wary",
+      "description": "Feels at risk from flu, takes precautions and believes the vaccine works, but is worried about getting sick from the vaccine itself.",
+      "outreach_tone": "Acknowledge the concern; explain that the flu shot cannot cause flu and what the common mild side effects are; reassure with safety data.",
+      "primary_barrier": "fears_side_effects",
+      "train_share": 0.2087,
+      "train_seasonal_vaccine_rate": 0.5001,
+      "feature_means": {
+        "opinion_seas_vacc_effective": 4.378,
+        "opinion_seas_risk": 3.455,
+        "opinion_seas_sick_from_vacc": 4.249,
+        "behavior_count": 3.66
+      }
+    },
+    {
+      "id": 3,
+      "name": "Confident and Engaged",
+      "description": "Feels at risk, trusts the vaccine and is not worried about side effects. The most vaccinated group; those not yet vaccinated mostly need a prompt.",
+      "outreach_tone": "A short reminder with a specific time and place is usually enough; a direct recommendation from a clinician closes the gap.",
+      "primary_barrier": "needs_reminder",
+      "train_share": 0.2538,
+      "train_seasonal_vaccine_rate": 0.7426,
+      "feature_means": {
+        "opinion_seas_vacc_effective": 4.594,
+        "opinion_seas_risk": 4.214,
+        "opinion_seas_sick_from_vacc": 1.389,
+        "behavior_count": 3.273
+      }
+    }
+  ]
+}

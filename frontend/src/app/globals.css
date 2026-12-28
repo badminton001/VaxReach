@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Brand: a calm public-health teal. */
+  --color-brand-50: oklch(0.984 0.014 180.72);
+  --color-brand-100: oklch(0.953 0.051 180.801);
+  --color-brand-200: oklch(0.91 0.096 180.426);
+  --color-brand-500: oklch(0.704 0.14 182.503);
+  --color-brand-600: oklch(0.6 0.118 184.704);
+  --color-brand-700: oklch(0.511 0.096 186.391);
+  --color-brand-800: oklch(0.437 0.078 188.216);
+  --color-brand-900: oklch(0.386 0.063 188.416);
+
+  --animate-flash: flash 1.6s ease-out 1;
+  @keyframes flash {
+    0% {
+      background-color: var(--color-amber-100);
+      box-shadow: 0 0 0 3px var(--color-amber-300);
+    }
+    100% {
+      background-color: transparent;
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-slate-50);
+  color: var(--color-slate-900);
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

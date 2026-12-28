@@ -1,0 +1,1229 @@
+{
+  "model_version": "seasonal-lgbm-1.1.0",
+  "trained_at": "2026-11-19",
+  "target": "seasonal_vaccine",
+  "positive_class": "received the seasonal flu vaccine",
+  "algorithm": "LightGBM gradient-boosted trees (LGBMClassifier)",
+  "hyperparameters": {
+    "n_estimators": 760,
+    "learning_rate": 0.025184,
+    "num_leaves": 10,
+    "min_child_samples": 51,
+    "subsample": 0.7776,
+    "colsample_bytree": 0.396265,
+    "reg_alpha": 0.436452,
+    "reg_lambda": 4.5583
+  },
+  "calibration": "none (the raw model is already well calibrated; see metrics.cv.ece)",
+  "blank_handling": {
+    "method": "random blanking while fitting (ml.missingness.RandomBlanker)",
+    "questions": [
+      "doctor_recc_seasonal",
+      "health_insurance"
+    ],
+    "rate": 0.5,
+    "reason": "a blank in the application means 'not asked', not 'skipped in the 2009 survey'; training with random blanks keeps a blank from lowering the estimate by itself",
+    "hyperparameters_tuned_without_blanking": true
+  },
+  "features": [
+    "behavioral_antiviral_meds",
+    "behavioral_avoidance",
+    "behavioral_face_mask",
+    "behavioral_wash_hands",
+    "behavioral_large_gatherings",
+    "behavioral_outside_home",
+    "behavioral_touch_face",
+    "doctor_recc_seasonal",
+    "chronic_med_condition",
+    "child_under_6_months",
+    "health_worker",
+    "health_insurance",
+    "opinion_seas_vacc_effective",
+    "opinion_seas_risk",
+    "opinion_seas_sick_from_vacc",
+    "household_adults",
+    "household_children",
+    "age_group",
+    "education",
+    "income_poverty",
+    "race",
+    "sex",
+    "marital_status",
+    "rent_or_own",
+    "employment_status",
+    "census_msa"
+  ],
+  "feature_specs": [
+    {
+      "name": "behavioral_antiviral_meds",
+      "question": "Has taken antiviral medications",
+      "key_question": false,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "name": "behavioral_avoidance",
+      "question": "Has avoided close contact with people with flu-like symptoms",
+      "key_question": false,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "name": "behavioral_face_mask",
+      "question": "Has bought a face mask",
+      "key_question": false,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "name": "behavioral_wash_hands",
+      "question": "Frequently washes hands or uses hand sanitizer",
+      "key_question": false,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "name": "behavioral_large_gatherings",
+      "question": "Has reduced time at large gatherings",
+      "key_question": false,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "name": "behavioral_outside_home",
+      "question": "Has reduced contact with people outside the household",
+      "key_question": false,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "name": "behavioral_touch_face",
+      "question": "Avoids touching eyes, nose or mouth",
+      "key_question": false,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "name": "doctor_recc_seasonal",
+      "question": "A doctor recommended the seasonal flu vaccine",
+      "key_question": true,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "name": "chronic_med_condition",
+      "question": "Has a chronic medical condition (e.g. asthma, diabetes, heart disease)",
+      "key_question": false,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "name": "child_under_6_months",
+      "question": "Has regular close contact with a child under six months",
+      "key_question": false,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "name": "health_worker",
+      "question": "Is a healthcare worker",
+      "key_question": false,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "name": "health_insurance",
+      "question": "Has health insurance",
+      "key_question": true,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ]
+    },
+    {
+      "name": "opinion_seas_vacc_effective",
+      "question": "Opinion: how effective is the seasonal flu vaccine",
+      "key_question": false,
+      "type": "ordinal",
+      "values": [
+        {
+          "value": 1,
+          "label": "Not at all effective"
+        },
+        {
+          "value": 2,
+          "label": "Not very effective"
+        },
+        {
+          "value": 3,
+          "label": "Don't know"
+        },
+        {
+          "value": 4,
+          "label": "Somewhat effective"
+        },
+        {
+          "value": 5,
+          "label": "Very effective"
+        }
+      ]
+    },
+    {
+      "name": "opinion_seas_risk",
+      "question": "Opinion: risk of getting sick with seasonal flu without the vaccine",
+      "key_question": false,
+      "type": "ordinal",
+      "values": [
+        {
+          "value": 1,
+          "label": "Very low"
+        },
+        {
+          "value": 2,
+          "label": "Somewhat low"
+        },
+        {
+          "value": 3,
+          "label": "Don't know"
+        },
+        {
+          "value": 4,
+          "label": "Somewhat high"
+        },
+        {
+          "value": 5,
+          "label": "Very high"
+        }
+      ]
+    },
+    {
+      "name": "opinion_seas_sick_from_vacc",
+      "question": "Worry about getting sick from the seasonal flu vaccine",
+      "key_question": false,
+      "type": "ordinal",
+      "values": [
+        {
+          "value": 1,
+          "label": "Not at all worried"
+        },
+        {
+          "value": 2,
+          "label": "Not very worried"
+        },
+        {
+          "value": 3,
+          "label": "Don't know"
+        },
+        {
+          "value": 4,
+          "label": "Somewhat worried"
+        },
+        {
+          "value": 5,
+          "label": "Very worried"
+        }
+      ]
+    },
+    {
+      "name": "household_adults",
+      "question": "Number of other adults in the household (3 = three or more)",
+      "key_question": false,
+      "type": "ordinal",
+      "values": [
+        {
+          "value": 0,
+          "label": "0"
+        },
+        {
+          "value": 1,
+          "label": "1"
+        },
+        {
+          "value": 2,
+          "label": "2"
+        },
+        {
+          "value": 3,
+          "label": "3 or more"
+        }
+      ]
+    },
+    {
+      "name": "household_children",
+      "question": "Number of children in the household (3 = three or more)",
+      "key_question": false,
+      "type": "ordinal",
+      "values": [
+        {
+          "value": 0,
+          "label": "0"
+        },
+        {
+          "value": 1,
+          "label": "1"
+        },
+        {
+          "value": 2,
+          "label": "2"
+        },
+        {
+          "value": 3,
+          "label": "3 or more"
+        }
+      ]
+    },
+    {
+      "name": "age_group",
+      "question": "Age group",
+      "key_question": false,
+      "type": "ordinal_category",
+      "values": [
+        {
+          "value": "18 - 34 Years",
+          "label": "18 - 34 Years"
+        },
+        {
+          "value": "35 - 44 Years",
+          "label": "35 - 44 Years"
+        },
+        {
+          "value": "45 - 54 Years",
+          "label": "45 - 54 Years"
+        },
+        {
+          "value": "55 - 64 Years",
+          "label": "55 - 64 Years"
+        },
+        {
+          "value": "65+ Years",
+          "label": "65+ Years"
+        }
+      ]
+    },
+    {
+      "name": "education",
+      "question": "Education level",
+      "key_question": false,
+      "type": "ordinal_category",
+      "values": [
+        {
+          "value": "< 12 Years",
+          "label": "< 12 Years"
+        },
+        {
+          "value": "12 Years",
+          "label": "12 Years"
+        },
+        {
+          "value": "Some College",
+          "label": "Some College"
+        },
+        {
+          "value": "College Graduate",
+          "label": "College Graduate"
+        }
+      ]
+    },
+    {
+      "name": "income_poverty",
+      "question": "Household income relative to the poverty threshold",
+      "key_question": false,
+      "type": "ordinal_category",
+      "values": [
+        {
+          "value": "Below Poverty",
+          "label": "Below Poverty"
+        },
+        {
+          "value": "<= $75,000, Above Poverty",
+          "label": "<= $75,000, Above Poverty"
+        },
+        {
+          "value": "> $75,000",
+          "label": "> $75,000"
+        }
+      ]
+    },
+    {
+      "name": "race",
+      "question": "Race / ethnicity",
+      "key_question": false,
+      "type": "category",
+      "values": [
+        {
+          "value": "White",
+          "label": "White"
+        },
+        {
+          "value": "Black",
+          "label": "Black"
+        },
+        {
+          "value": "Hispanic",
+          "label": "Hispanic"
+        },
+        {
+          "value": "Other or Multiple",
+          "label": "Other or Multiple"
+        }
+      ]
+    },
+    {
+      "name": "sex",
+      "question": "Sex",
+      "key_question": false,
+      "type": "category",
+      "values": [
+        {
+          "value": "Female",
+          "label": "Female"
+        },
+        {
+          "value": "Male",
+          "label": "Male"
+        }
+      ]
+    },
+    {
+      "name": "marital_status",
+      "question": "Marital status",
+      "key_question": false,
+      "type": "category",
+      "values": [
+        {
+          "value": "Married",
+          "label": "Married"
+        },
+        {
+          "value": "Not Married",
+          "label": "Not Married"
+        }
+      ]
+    },
+    {
+      "name": "rent_or_own",
+      "question": "Housing situation",
+      "key_question": false,
+      "type": "category",
+      "values": [
+        {
+          "value": "Own",
+          "label": "Own"
+        },
+        {
+          "value": "Rent",
+          "label": "Rent"
+        }
+      ]
+    },
+    {
+      "name": "employment_status",
+      "question": "Employment status",
+      "key_question": false,
+      "type": "category",
+      "values": [
+        {
+          "value": "Employed",
+          "label": "Employed"
+        },
+        {
+          "value": "Not in Labor Force",
+          "label": "Not in Labor Force"
+        },
+        {
+          "value": "Unemployed",
+          "label": "Unemployed"
+        }
+      ]
+    },
+    {
+      "name": "census_msa",
+      "question": "Residence within a metropolitan statistical area (MSA)",
+      "key_question": false,
+      "type": "category",
+      "values": [
+        {
+          "value": "MSA, Not Principle  City",
+          "label": "MSA, Not Principle  City"
+        },
+        {
+          "value": "MSA, Principle City",
+          "label": "MSA, Principle City"
+        },
+        {
+          "value": "Non-MSA",
+          "label": "Non-MSA"
+        }
+      ]
+    }
+  ],
+  "engineered_features": [
+    "behavior_count",
+    "seas_attitude_score",
+    "seas_risk_x_effective",
+    "doctor_recc_seas_x_effective",
+    "household_size",
+    "health_insurance_missing",
+    "doctor_recc_missing",
+    "income_poverty_missing",
+    "n_missing"
+  ],
+  "question_importance": [
+    {
+      "question": "opinion_seas_vacc_effective",
+      "mean_abs_contribution": 0.4953
+    },
+    {
+      "question": "opinion_seas_risk",
+      "mean_abs_contribution": 0.4759
+    },
+    {
+      "question": "age_group",
+      "mean_abs_contribution": 0.4026
+    },
+    {
+      "question": "doctor_recc_seasonal",
+      "mean_abs_contribution": 0.3656
+    },
+    {
+      "question": "health_worker",
+      "mean_abs_contribution": 0.1614
+    },
+    {
+      "question": "opinion_seas_sick_from_vacc",
+      "mean_abs_contribution": 0.1384
+    },
+    {
+      "question": "health_insurance",
+      "mean_abs_contribution": 0.136
+    },
+    {
+      "question": "education",
+      "mean_abs_contribution": 0.1173
+    },
+    {
+      "question": "protective_behaviors",
+      "mean_abs_contribution": 0.1099
+    },
+    {
+      "question": "chronic_med_condition",
+      "mean_abs_contribution": 0.0965
+    },
+    {
+      "question": "household_children",
+      "mean_abs_contribution": 0.0606
+    },
+    {
+      "question": "race",
+      "mean_abs_contribution": 0.0574
+    },
+    {
+      "question": "rent_or_own",
+      "mean_abs_contribution": 0.0561
+    },
+    {
+      "question": "income_poverty",
+      "mean_abs_contribution": 0.0552
+    },
+    {
+      "question": "employment_status",
+      "mean_abs_contribution": 0.0511
+    },
+    {
+      "question": "marital_status",
+      "mean_abs_contribution": 0.0439
+    },
+    {
+      "question": "census_msa",
+      "mean_abs_contribution": 0.0381
+    },
+    {
+      "question": "household_adults",
+      "mean_abs_contribution": 0.0168
+    },
+    {
+      "question": "sex",
+      "mean_abs_contribution": 0.0152
+    },
+    {
+      "question": "unanswered_questions",
+      "mean_abs_contribution": 0.0148
+    },
+    {
+      "question": "child_under_6_months",
+      "mean_abs_contribution": 0.0125
+    }
+  ],
+  "n_model_columns": 48,
+  "model_columns": [
+    "behavioral_antiviral_meds",
+    "behavioral_avoidance",
+    "behavioral_face_mask",
+    "behavioral_wash_hands",
+    "behavioral_large_gatherings",
+    "behavioral_outside_home",
+    "behavioral_touch_face",
+    "doctor_recc_seasonal",
+    "chronic_med_condition",
+    "child_under_6_months",
+    "health_worker",
+    "health_insurance",
+    "opinion_seas_vacc_effective",
+    "opinion_seas_risk",
+    "opinion_seas_sick_from_vacc",
+    "household_adults",
+    "household_children",
+    "behavior_count",
+    "seas_attitude_score",
+    "seas_risk_x_effective",
+    "doctor_recc_seas_x_effective",
+    "household_size",
+    "health_insurance_missing",
+    "doctor_recc_missing",
+    "income_poverty_missing",
+    "n_missing",
+    "age_group",
+    "education",
+    "income_poverty",
+    "race_Black",
+    "race_Hispanic",
+    "race_Other or Multiple",
+    "race_White",
+    "sex_Female",
+    "sex_Male",
+    "marital_status_Married",
+    "marital_status_Missing",
+    "marital_status_Not Married",
+    "rent_or_own_Missing",
+    "rent_or_own_Own",
+    "rent_or_own_Rent",
+    "employment_status_Employed",
+    "employment_status_Missing",
+    "employment_status_Not in Labor Force",
+    "employment_status_Unemployed",
+    "census_msa_MSA, Not Principle  City",
+    "census_msa_MSA, Principle City",
+    "census_msa_Non-MSA"
+  ],
+  "excluded_columns": {
+    "other_label": "h1n1_vaccine",
+    "reason": "h1n1_vaccine is the survey's other label and is never a feature"
+  },
+  "training_data": {
+    "source": "data/processed/train.csv",
+    "rows": 21365,
+    "positive_rate": 0.4656,
+    "sha256": "979bd89f6c4399a22d04a17726f0e404510fe0fd21827e4aa0d224f72e99a8a7"
+  },
+  "metrics": {
+    "cv": {
+      "roc_auc": 0.8535,
+      "pr_auc": 0.8323,
+      "brier": 0.155,
+      "log_loss": 0.4764,
+      "ece": 0.0168,
+      "at_threshold": {
+        "threshold": 0.6,
+        "accuracy": 0.7757,
+        "precision": 0.7993,
+        "recall": 0.6921,
+        "f1": 0.7418,
+        "specificity": 0.8486,
+        "tn": 9688,
+        "fp": 1729,
+        "fn": 3063,
+        "tp": 6885,
+        "flagged_share": 0.5968,
+        "precision_unvaccinated": 0.7598,
+        "recall_unvaccinated": 0.8486,
+        "false_flag_rate": 0.3079
+      },
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.7783,
+        "precision": 0.759,
+        "recall": 0.7676,
+        "f1": 0.7633,
+        "specificity": 0.7877,
+        "tn": 8993,
+        "fp": 2424,
+        "fn": 2312,
+        "tp": 7636
+      },
+      "tiers": {
+        "high_priority": {
+          "n": 8183,
+          "share": 0.383,
+          "observed_vaccination_rate": 0.141,
+          "mean_predicted": 0.1457
+        },
+        "medium_priority": {
+          "n": 4568,
+          "share": 0.2138,
+          "observed_vaccination_rate": 0.4179,
+          "mean_predicted": 0.4452
+        },
+        "low_priority": {
+          "n": 8614,
+          "share": 0.4032,
+          "observed_vaccination_rate": 0.7993,
+          "mean_predicted": 0.8196
+        }
+      },
+      "roc_auc_sd": 0.0032,
+      "accuracy": 0.7783,
+      "precision": 0.759,
+      "recall": 0.7676,
+      "f1": 0.7633
+    },
+    "test": {
+      "roc_auc": 0.8579,
+      "pr_auc": 0.8393,
+      "brier": 0.1525,
+      "log_loss": 0.4692,
+      "ece": 0.0153,
+      "at_threshold": {
+        "threshold": 0.6,
+        "accuracy": 0.7767,
+        "precision": 0.8066,
+        "recall": 0.6844,
+        "f1": 0.7405,
+        "specificity": 0.8571,
+        "tn": 2447,
+        "fp": 408,
+        "fn": 785,
+        "tp": 1702,
+        "flagged_share": 0.605,
+        "precision_unvaccinated": 0.7571,
+        "recall_unvaccinated": 0.8571,
+        "false_flag_rate": 0.3156
+      },
+      "at_0.5": {
+        "threshold": 0.5,
+        "accuracy": 0.7838,
+        "precision": 0.7714,
+        "recall": 0.7612,
+        "f1": 0.7662,
+        "specificity": 0.8035,
+        "tn": 2294,
+        "fp": 561,
+        "fn": 594,
+        "tp": 1893
+      },
+      "tiers": {
+        "high_priority": {
+          "n": 2098,
+          "share": 0.3927,
+          "observed_vaccination_rate": 0.1363,
+          "mean_predicted": 0.1495
+        },
+        "medium_priority": {
+          "n": 1134,
+          "share": 0.2123,
+          "observed_vaccination_rate": 0.44,
+          "mean_predicted": 0.4414
+        },
+        "low_priority": {
+          "n": 2110,
+          "share": 0.395,
+          "observed_vaccination_rate": 0.8066,
+          "mean_predicted": 0.8213
+        }
+      },
+      "roc_auc_ci95": [
+        0.8484143264354719,
+        0.8679619832940523
+      ]
+    }
+  },
+  "fairness_test": {
+    "age_group": {
+      "18 - 34 Years": {
+        "n": 1051,
+        "observed_rate": 0.2826,
+        "mean_predicted": 0.2976,
+        "calibration_gap": 0.015,
+        "roc_auc": 0.8054,
+        "flagged_share": 0.8382,
+        "recall_unvaccinated": 0.9363,
+        "false_flag_rate": 0.5892
+      },
+      "55 - 64 Years": {
+        "n": 1098,
+        "observed_rate": 0.5191,
+        "mean_predicted": 0.5168,
+        "calibration_gap": -0.0023,
+        "roc_auc": 0.8534,
+        "flagged_share": 0.5565,
+        "recall_unvaccinated": 0.8371,
+        "false_flag_rate": 0.2965
+      },
+      "45 - 54 Years": {
+        "n": 1043,
+        "observed_rate": 0.4017,
+        "mean_predicted": 0.4133,
+        "calibration_gap": 0.0116,
+        "roc_auc": 0.8614,
+        "flagged_share": 0.6942,
+        "recall_unvaccinated": 0.8974,
+        "false_flag_rate": 0.3914
+      },
+      "65+ Years": {
+        "n": 1391,
+        "observed_rate": 0.6729,
+        "mean_predicted": 0.6909,
+        "calibration_gap": 0.018,
+        "roc_auc": 0.8279,
+        "flagged_share": 0.3113,
+        "recall_unvaccinated": 0.622,
+        "false_flag_rate": 0.1603
+      },
+      "35 - 44 Years": {
+        "n": 759,
+        "observed_rate": 0.3491,
+        "mean_predicted": 0.362,
+        "calibration_gap": 0.0128,
+        "roc_auc": 0.8257,
+        "flagged_share": 0.7681,
+        "recall_unvaccinated": 0.9231,
+        "false_flag_rate": 0.4792
+      }
+    },
+    "race": {
+      "White": {
+        "n": 4223,
+        "observed_rate": 0.4876,
+        "mean_predicted": 0.5017,
+        "calibration_gap": 0.0141,
+        "roc_auc": 0.8618,
+        "flagged_share": 0.5676,
+        "recall_unvaccinated": 0.8396,
+        "false_flag_rate": 0.2817
+      },
+      "Black": {
+        "n": 425,
+        "observed_rate": 0.4,
+        "mean_predicted": 0.3889,
+        "calibration_gap": -0.0111,
+        "roc_auc": 0.8353,
+        "flagged_share": 0.7129,
+        "recall_unvaccinated": 0.898,
+        "false_flag_rate": 0.4353
+      },
+      "Hispanic": {
+        "n": 358,
+        "observed_rate": 0.3436,
+        "mean_predicted": 0.3658,
+        "calibration_gap": 0.0222,
+        "roc_auc": 0.8428,
+        "flagged_share": 0.7737,
+        "recall_unvaccinated": 0.9191,
+        "false_flag_rate": 0.4959
+      },
+      "Other or Multiple": {
+        "n": 336,
+        "observed_rate": 0.4018,
+        "mean_predicted": 0.3932,
+        "calibration_gap": -0.0086,
+        "roc_auc": 0.82,
+        "flagged_share": 0.7589,
+        "recall_unvaccinated": 0.9204,
+        "false_flag_rate": 0.5185
+      }
+    },
+    "income_poverty": {
+      "<= $75,000, Above Poverty": {
+        "n": 2558,
+        "observed_rate": 0.4687,
+        "mean_predicted": 0.4909,
+        "calibration_gap": 0.0222,
+        "roc_auc": 0.8668,
+        "flagged_share": 0.5848,
+        "recall_unvaccinated": 0.8477,
+        "false_flag_rate": 0.2869
+      },
+      "> $75,000": {
+        "n": 1347,
+        "observed_rate": 0.49,
+        "mean_predicted": 0.4954,
+        "calibration_gap": 0.0054,
+        "roc_auc": 0.8522,
+        "flagged_share": 0.5798,
+        "recall_unvaccinated": 0.8326,
+        "false_flag_rate": 0.3167
+      },
+      "Missing": {
+        "n": 919,
+        "observed_rate": 0.4657,
+        "mean_predicted": 0.4647,
+        "calibration_gap": -0.001,
+        "roc_auc": 0.8422,
+        "flagged_share": 0.6322,
+        "recall_unvaccinated": 0.8798,
+        "false_flag_rate": 0.3481
+      },
+      "Below Poverty": {
+        "n": 518,
+        "observed_rate": 0.3861,
+        "mean_predicted": 0.3802,
+        "calibration_gap": -0.0059,
+        "roc_auc": 0.8519,
+        "flagged_share": 0.722,
+        "recall_unvaccinated": 0.9151,
+        "false_flag_rate": 0.415
+      }
+    },
+    "sex": {
+      "Male": {
+        "n": 2188,
+        "observed_rate": 0.4118,
+        "mean_predicted": 0.4281,
+        "calibration_gap": 0.0163,
+        "roc_auc": 0.8567,
+        "flagged_share": 0.6696,
+        "recall_unvaccinated": 0.8842,
+        "false_flag_rate": 0.3629
+      },
+      "Female": {
+        "n": 3154,
+        "observed_rate": 0.5029,
+        "mean_predicted": 0.5106,
+        "calibration_gap": 0.0078,
+        "roc_auc": 0.8559,
+        "flagged_share": 0.5602,
+        "recall_unvaccinated": 0.8348,
+        "false_flag_rate": 0.2888
+      }
+    }
+  },
+  "blank_effects_test": {
+    "opinion_seas_vacc_effective": {
+      "n": 5247,
+      "mean_answered": 0.4787,
+      "mean_blank": 0.4389,
+      "mean_change_pts": -3.9745,
+      "tier_change_share": 0.3391
+    },
+    "age_group": {
+      "n": 5342,
+      "mean_answered": 0.4768,
+      "mean_blank": 0.441,
+      "mean_change_pts": -3.5814,
+      "tier_change_share": 0.1642
+    },
+    "health_insurance": {
+      "n": 2825,
+      "mean_answered": 0.501,
+      "mean_blank": 0.4776,
+      "mean_change_pts": -2.3425,
+      "tier_change_share": 0.0619
+    },
+    "rent_or_own": {
+      "n": 4934,
+      "mean_answered": 0.4819,
+      "mean_blank": 0.501,
+      "mean_change_pts": 1.9109,
+      "tier_change_share": 0.0513
+    },
+    "doctor_recc_seasonal": {
+      "n": 4894,
+      "mean_answered": 0.4813,
+      "mean_blank": 0.4641,
+      "mean_change_pts": -1.7213,
+      "tier_change_share": 0.1737
+    },
+    "opinion_seas_sick_from_vacc": {
+      "n": 5240,
+      "mean_answered": 0.4786,
+      "mean_blank": 0.492,
+      "mean_change_pts": 1.3385,
+      "tier_change_share": 0.1261
+    },
+    "behavioral_touch_face": {
+      "n": 5311,
+      "mean_answered": 0.4764,
+      "mean_blank": 0.4894,
+      "mean_change_pts": 1.2952,
+      "tier_change_share": 0.036
+    },
+    "household_children": {
+      "n": 5291,
+      "mean_answered": 0.4783,
+      "mean_blank": 0.4899,
+      "mean_change_pts": 1.1682,
+      "tier_change_share": 0.031
+    },
+    "employment_status": {
+      "n": 5047,
+      "mean_answered": 0.4823,
+      "mean_blank": 0.4935,
+      "mean_change_pts": 1.1232,
+      "tier_change_share": 0.0323
+    },
+    "health_worker": {
+      "n": 5183,
+      "mean_answered": 0.4798,
+      "mean_blank": 0.4692,
+      "mean_change_pts": -1.0639,
+      "tier_change_share": 0.0423
+    },
+    "marital_status": {
+      "n": 5055,
+      "mean_answered": 0.4822,
+      "mean_blank": 0.4896,
+      "mean_change_pts": 0.7339,
+      "tier_change_share": 0.0243
+    },
+    "chronic_med_condition": {
+      "n": 5157,
+      "mean_answered": 0.4794,
+      "mean_blank": 0.4729,
+      "mean_change_pts": -0.6518,
+      "tier_change_share": 0.0303
+    },
+    "education": {
+      "n": 5048,
+      "mean_answered": 0.4819,
+      "mean_blank": 0.4869,
+      "mean_change_pts": 0.5008,
+      "tier_change_share": 0.0485
+    },
+    "household_adults": {
+      "n": 5291,
+      "mean_answered": 0.4783,
+      "mean_blank": 0.4832,
+      "mean_change_pts": 0.497,
+      "tier_change_share": 0.0195
+    },
+    "race": {
+      "n": 5342,
+      "mean_answered": 0.4768,
+      "mean_blank": 0.4719,
+      "mean_change_pts": -0.493,
+      "tier_change_share": 0.0313
+    },
+    "sex": {
+      "n": 5342,
+      "mean_answered": 0.4768,
+      "mean_blank": 0.4811,
+      "mean_change_pts": 0.4293,
+      "tier_change_share": 0.0208
+    },
+    "behavioral_outside_home": {
+      "n": 5321,
+      "mean_answered": 0.4768,
+      "mean_blank": 0.481,
+      "mean_change_pts": 0.4263,
+      "tier_change_share": 0.0143
+    },
+    "census_msa": {
+      "n": 5342,
+      "mean_answered": 0.4768,
+      "mean_blank": 0.4808,
+      "mean_change_pts": 0.4026,
+      "tier_change_share": 0.0215
+    },
+    "income_poverty": {
+      "n": 4423,
+      "mean_answered": 0.4793,
+      "mean_blank": 0.4828,
+      "mean_change_pts": 0.3519,
+      "tier_change_share": 0.0341
+    },
+    "behavioral_large_gatherings": {
+      "n": 5314,
+      "mean_answered": 0.4765,
+      "mean_blank": 0.4799,
+      "mean_change_pts": 0.3414,
+      "tier_change_share": 0.0143
+    },
+    "behavioral_face_mask": {
+      "n": 5337,
+      "mean_answered": 0.4766,
+      "mean_blank": 0.4797,
+      "mean_change_pts": 0.3075,
+      "tier_change_share": 0.012
+    },
+    "behavioral_antiviral_meds": {
+      "n": 5324,
+      "mean_answered": 0.4765,
+      "mean_blank": 0.4795,
+      "mean_change_pts": 0.3038,
+      "tier_change_share": 0.0128
+    },
+    "behavioral_wash_hands": {
+      "n": 5332,
+      "mean_answered": 0.4769,
+      "mean_blank": 0.4797,
+      "mean_change_pts": 0.2801,
+      "tier_change_share": 0.0146
+    },
+    "child_under_6_months": {
+      "n": 5179,
+      "mean_answered": 0.4798,
+      "mean_blank": 0.4824,
+      "mean_change_pts": 0.2658,
+      "tier_change_share": 0.0126
+    },
+    "opinion_seas_risk": {
+      "n": 5239,
+      "mean_answered": 0.4784,
+      "mean_blank": 0.4765,
+      "mean_change_pts": -0.1907,
+      "tier_change_share": 0.3268
+    },
+    "behavioral_avoidance": {
+      "n": 5303,
+      "mean_answered": 0.4769,
+      "mean_blank": 0.4773,
+      "mean_change_pts": 0.0449,
+      "tier_change_share": 0.0128
+    },
+    "doctor_recc_seasonal+health_insurance": {
+      "n": 2752,
+      "mean_answered": 0.5025,
+      "mean_blank": 0.4501,
+      "mean_change_pts": -5.2399,
+      "tier_change_share": 0.1682
+    }
+  },
+  "decision": {
+    "threshold": 0.6,
+    "tiers": {
+      "high_below": 0.3,
+      "low_from": 0.6
+    },
+    "labels": {
+      "below_threshold": "unlikely_to_vaccinate",
+      "at_or_above": "likely_to_vaccinate"
+    },
+    "cost_ratio_missed_vs_unneeded_contact": 1.5
+  },
+  "explanations": {
+    "method": "exact TreeSHAP (LightGBM pred_contrib), summed per questionnaire question",
+    "unit": "log-odds; positive raises the probability of vaccinating",
+    "blank_flags": "a question's missingness flag counts with that question, so a blank question shows its net effect; only the count of blank answers is the 'unanswered_questions' group"
+  },
+  "barrier_codes_version": "1.0",
+  "persona_features": [
+    "opinion_seas_vacc_effective",
+    "opinion_seas_risk",
+    "opinion_seas_sick_from_vacc",
+    "behavior_count"
+  ],
+  "seed": 42,
+  "library_versions": {
+    "python": "3.11.9",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "joblib": "1.6.0"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "generated": "2026-11-18T07:16:59+00:00",
+  "setup": "deepseek deepseek-flash + dashscope text-embedding-v4",
+  "machine": "Windows 10.0.26200 (Windows 11), Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "http": [
+    {
+      "name": "kb/search (vector)",
+      "concurrency": 1,
+      "requests": 40,
+      "ok": 40,
+      "errors": 0,
+      "error_kinds": [],
+      "wall_s": 32.85,
+      "throughput_rps": 1.22,
+      "p50_ms": 670.4,
+      "p95_ms": 1569.0,
+      "p99_ms": 2088.3,
+      "mean_ms": 821.2,
+      "max_ms": 2267.0
+    },
+    {
+      "name": "kb/search (vector)",
+      "concurrency": 8,
+      "requests": 40,
+      "ok": 40,
+      "errors": 0,
+      "error_kinds": [],
+      "wall_s": 42.26,
+      "throughput_rps": 0.95,
+      "p50_ms": 8224.0,
+      "p95_ms": 10253.8,
+      "p99_ms": 10385.5,
+      "mean_ms": 7562.6,
+      "max_ms": 10405.0
+    },
+    {
+      "name": "qa",
+      "concurrency": 1,
+      "requests": 12,
+      "ok": 12,
+      "errors": 0,
+      "error_kinds": [],
+      "wall_s": 30.12,
+      "throughput_rps": 0.4,
+      "p50_ms": 2679.3,
+      "p95_ms": 3093.3,
+      "p99_ms": 3108.2,
+      "mean_ms": 2509.8,
+      "max_ms": 3112.0
+    },
+    {
+      "name": "qa",
+      "concurrency": 4,
+      "requests": 12,
+      "ok": 12,
+      "errors": 0,
+      "error_kinds": [],
+      "wall_s": 18.31,
+      "throughput_rps": 0.66,
+      "p50_ms": 5972.0,
+      "p95_ms": 6946.8,
+      "p99_ms": 7353.5,
+      "mean_ms": 5588.5,
+      "max_ms": 7455.2
+    }
+  ],
+  "agent": {
+    "time_limit_s": 150.0,
+    "alone": {
+      "profile_id": "P-003",
+      "http": 200,
+      "start_offset_s": 0.0,
+      "seconds": 20.6,
+      "status": "completed",
+      "server_ms": 20570,
+      "llm_calls": 8,
+      "tool_calls": 10,
+      "fallbacks": 0,
+      "errors": []
+    },
+    "concurrent": [
+      {
+        "profile_id": "P-003",
+        "http": 200,
+        "start_offset_s": 0.0,
+        "seconds": 19.9,
+        "status": "completed",
+        "server_ms": 19845,
+        "llm_calls": 7,
+        "tool_calls": 9,
+        "fallbacks": 0,
+        "errors": []
+      },
+      {
+        "profile_id": "P-001",
+        "http": 200,
+        "start_offset_s": 0.0,
+        "seconds": 20.8,
+        "status": "completed",
+        "server_ms": 20744,
+        "llm_calls": 7,
+        "tool_calls": 9,
+        "fallbacks": 0,
+        "errors": []
+      },
+      {
+        "profile_id": "P-010",
+        "http": 200,
+        "start_offset_s": 0.0,
+        "seconds": 16.0,
+        "status": "completed",
+        "server_ms": 15904,
+        "llm_calls": 7,
+        "tool_calls": 7,
+        "fallbacks": 0,
+        "errors": []
+      }
+    ],
+    "concurrent_wall_s": 20.8,
+    "all_completed": true,
+    "any_over_limit": false
+  }
+}

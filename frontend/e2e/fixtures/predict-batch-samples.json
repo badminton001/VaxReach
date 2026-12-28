@@ -1,0 +1,1373 @@
+{
+  "model_version": "seasonal-lgbm-1.1.0",
+  "scored": 14,
+  "failed": 0,
+  "saved": false,
+  "items": [
+    {
+      "id": "P-001",
+      "ok": true,
+      "prediction": {
+        "probability": 0.0836,
+        "label": "unlikely_to_vaccinate",
+        "risk_tier": "high_priority",
+        "barriers": [
+          "doubts_effectiveness",
+          "low_perceived_risk",
+          "no_doctor_recommendation",
+          "fears_side_effects"
+        ],
+        "primary_barrier": {
+          "code": "doubts_effectiveness",
+          "label": "Doubts that the vaccine works",
+          "question": "opinion_seas_vacc_effective",
+          "value": 2,
+          "contribution": -1.0488
+        },
+        "persona": "Vaccine Skeptic",
+        "input_completeness": 1.0,
+        "warnings": [],
+        "explanation": {
+          "threshold": 0.6,
+          "top_factors": [
+            {
+              "feature": "opinion_seas_vacc_effective",
+              "label": "Opinion: how effective is the seasonal flu vaccine",
+              "value": 2,
+              "contribution": -1.0488,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "doubts_effectiveness"
+            },
+            {
+              "feature": "opinion_seas_risk",
+              "label": "Opinion: risk of getting sick with seasonal flu without the vaccine",
+              "value": 2,
+              "contribution": -0.7681,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "low_perceived_risk"
+            },
+            {
+              "feature": "doctor_recc_seasonal",
+              "label": "A doctor recommended the seasonal flu vaccine",
+              "value": 0,
+              "contribution": -0.2487,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "no_doctor_recommendation"
+            },
+            {
+              "feature": "health_insurance",
+              "label": "Has health insurance",
+              "value": 1,
+              "contribution": 0.2214,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            },
+            {
+              "feature": "opinion_seas_sick_from_vacc",
+              "label": "Worry about getting sick from the seasonal flu vaccine",
+              "value": 4,
+              "contribution": -0.1975,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "fears_side_effects"
+            }
+          ],
+          "barrier_details": [
+            {
+              "code": "doubts_effectiveness",
+              "label": "Doubts that the vaccine works",
+              "question": "opinion_seas_vacc_effective",
+              "value": 2,
+              "contribution": -1.0488
+            },
+            {
+              "code": "low_perceived_risk",
+              "label": "Feels at low risk from flu",
+              "question": "opinion_seas_risk",
+              "value": 2,
+              "contribution": -0.7681
+            },
+            {
+              "code": "no_doctor_recommendation",
+              "label": "No recommendation from a doctor",
+              "question": "doctor_recc_seasonal",
+              "value": 0,
+              "contribution": -0.2487
+            },
+            {
+              "code": "fears_side_effects",
+              "label": "Worried about getting sick from the vaccine",
+              "question": "opinion_seas_sick_from_vacc",
+              "value": 4,
+              "contribution": -0.1975
+            }
+          ],
+          "persona": {
+            "id": 0,
+            "name": "Vaccine Skeptic",
+            "description": "Doubts that the seasonal flu vaccine works and sees little personal risk from flu. The least vaccinated group.",
+            "outreach_tone": "Lead with evidence on vaccine effectiveness from a trusted clinician; listen first, avoid pressure, correct misconceptions respectfully.",
+            "primary_barrier": "doubts_effectiveness"
+          },
+          "base_value": -0.1882
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "P-002",
+      "ok": true,
+      "prediction": {
+        "probability": 0.227,
+        "label": "unlikely_to_vaccinate",
+        "risk_tier": "high_priority",
+        "barriers": [
+          "low_perceived_risk",
+          "no_doctor_recommendation"
+        ],
+        "primary_barrier": {
+          "code": "low_perceived_risk",
+          "label": "Feels at low risk from flu",
+          "question": "opinion_seas_risk",
+          "value": 1,
+          "contribution": -0.4271
+        },
+        "persona": "Complacent Believer",
+        "input_completeness": 1.0,
+        "warnings": [],
+        "explanation": {
+          "threshold": 0.6,
+          "top_factors": [
+            {
+              "feature": "opinion_seas_risk",
+              "label": "Opinion: risk of getting sick with seasonal flu without the vaccine",
+              "value": 1,
+              "contribution": -0.4271,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "low_perceived_risk"
+            },
+            {
+              "feature": "age_group",
+              "label": "Age group",
+              "value": "35 - 44 Years",
+              "contribution": -0.384,
+              "direction": "decreases",
+              "actionable": false,
+              "barrier_code": null
+            },
+            {
+              "feature": "doctor_recc_seasonal",
+              "label": "A doctor recommended the seasonal flu vaccine",
+              "value": 0,
+              "contribution": -0.2709,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "no_doctor_recommendation"
+            },
+            {
+              "feature": "rent_or_own",
+              "label": "Housing situation",
+              "value": "Rent",
+              "contribution": -0.1881,
+              "direction": "decreases",
+              "actionable": false,
+              "barrier_code": null
+            },
+            {
+              "feature": "opinion_seas_vacc_effective",
+              "label": "Opinion: how effective is the seasonal flu vaccine",
+              "value": 5,
+              "contribution": 0.1797,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            }
+          ],
+          "barrier_details": [
+            {
+              "code": "low_perceived_risk",
+              "label": "Feels at low risk from flu",
+              "question": "opinion_seas_risk",
+              "value": 1,
+              "contribution": -0.4271
+            },
+            {
+              "code": "no_doctor_recommendation",
+              "label": "No recommendation from a doctor",
+              "question": "doctor_recc_seasonal",
+              "value": 0,
+              "contribution": -0.2709
+            }
+          ],
+          "persona": {
+            "id": 1,
+            "name": "Complacent Believer",
+            "description": "Accepts that the vaccine works and is not afraid of it, but feels flu is not a real threat to them. The largest group.",
+            "outreach_tone": "Make the risk personal and concrete (who gets seriously ill, protecting family); make getting vaccinated as convenient as possible.",
+            "primary_barrier": "low_perceived_risk"
+          },
+          "base_value": -0.1882
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "P-003",
+      "ok": true,
+      "prediction": {
+        "probability": 0.2959,
+        "label": "unlikely_to_vaccinate",
+        "risk_tier": "high_priority",
+        "barriers": [
+          "fears_side_effects",
+          "low_perceived_risk",
+          "doubts_effectiveness"
+        ],
+        "primary_barrier": {
+          "code": "fears_side_effects",
+          "label": "Worried about getting sick from the vaccine",
+          "question": "opinion_seas_sick_from_vacc",
+          "value": 5,
+          "contribution": -0.5582
+        },
+        "persona": "Worried but Wary",
+        "input_completeness": 1.0,
+        "warnings": [],
+        "explanation": {
+          "threshold": 0.6,
+          "top_factors": [
+            {
+              "feature": "doctor_recc_seasonal",
+              "label": "A doctor recommended the seasonal flu vaccine",
+              "value": 1,
+              "contribution": 0.6924,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            },
+            {
+              "feature": "opinion_seas_sick_from_vacc",
+              "label": "Worry about getting sick from the seasonal flu vaccine",
+              "value": 5,
+              "contribution": -0.5582,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "fears_side_effects"
+            },
+            {
+              "feature": "opinion_seas_risk",
+              "label": "Opinion: risk of getting sick with seasonal flu without the vaccine",
+              "value": 2,
+              "contribution": -0.5326,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "low_perceived_risk"
+            },
+            {
+              "feature": "race",
+              "label": "Race / ethnicity",
+              "value": "Black",
+              "contribution": -0.2961,
+              "direction": "decreases",
+              "actionable": false,
+              "barrier_code": null
+            },
+            {
+              "feature": "opinion_seas_vacc_effective",
+              "label": "Opinion: how effective is the seasonal flu vaccine",
+              "value": 4,
+              "contribution": -0.2905,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "doubts_effectiveness"
+            }
+          ],
+          "barrier_details": [
+            {
+              "code": "fears_side_effects",
+              "label": "Worried about getting sick from the vaccine",
+              "question": "opinion_seas_sick_from_vacc",
+              "value": 5,
+              "contribution": -0.5582
+            },
+            {
+              "code": "low_perceived_risk",
+              "label": "Feels at low risk from flu",
+              "question": "opinion_seas_risk",
+              "value": 2,
+              "contribution": -0.5326
+            },
+            {
+              "code": "doubts_effectiveness",
+              "label": "Doubts that the vaccine works",
+              "question": "opinion_seas_vacc_effective",
+              "value": 4,
+              "contribution": -0.2905
+            }
+          ],
+          "persona": {
+            "id": 2,
+            "name": "Worried but Wary",
+            "description": "Feels at risk from flu, takes precautions and believes the vaccine works, but is worried about getting sick from the vaccine itself.",
+            "outreach_tone": "Acknowledge the concern; explain that the flu shot cannot cause flu and what the common mild side effects are; reassure with safety data.",
+            "primary_barrier": "fears_side_effects"
+          },
+          "base_value": -0.1882
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "P-004",
+      "ok": true,
+      "prediction": {
+        "probability": 0.1781,
+        "label": "unlikely_to_vaccinate",
+        "risk_tier": "high_priority",
+        "barriers": [
+          "access_barrier",
+          "no_doctor_recommendation",
+          "doubts_effectiveness"
+        ],
+        "primary_barrier": {
+          "code": "access_barrier",
+          "label": "Cost or access barrier",
+          "question": "health_insurance",
+          "value": 0,
+          "contribution": -0.3771
+        },
+        "persona": "Confident and Engaged",
+        "input_completeness": 1.0,
+        "warnings": [],
+        "explanation": {
+          "threshold": 0.6,
+          "top_factors": [
+            {
+              "feature": "age_group",
+              "label": "Age group",
+              "value": "18 - 34 Years",
+              "contribution": -0.6778,
+              "direction": "decreases",
+              "actionable": false,
+              "barrier_code": null
+            },
+            {
+              "feature": "opinion_seas_risk",
+              "label": "Opinion: risk of getting sick with seasonal flu without the vaccine",
+              "value": 4,
+              "contribution": 0.426,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            },
+            {
+              "feature": "health_insurance",
+              "label": "Has health insurance",
+              "value": 0,
+              "contribution": -0.3771,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "access_barrier"
+            },
+            {
+              "feature": "doctor_recc_seasonal",
+              "label": "A doctor recommended the seasonal flu vaccine",
+              "value": 0,
+              "contribution": -0.2332,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "no_doctor_recommendation"
+            },
+            {
+              "feature": "education",
+              "label": "Education level",
+              "value": "12 Years",
+              "contribution": -0.2235,
+              "direction": "decreases",
+              "actionable": false,
+              "barrier_code": null
+            }
+          ],
+          "barrier_details": [
+            {
+              "code": "access_barrier",
+              "label": "Cost or access barrier",
+              "question": "health_insurance",
+              "value": 0,
+              "contribution": -0.3771
+            },
+            {
+              "code": "no_doctor_recommendation",
+              "label": "No recommendation from a doctor",
+              "question": "doctor_recc_seasonal",
+              "value": 0,
+              "contribution": -0.2332
+            },
+            {
+              "code": "doubts_effectiveness",
+              "label": "Doubts that the vaccine works",
+              "question": "opinion_seas_vacc_effective",
+              "value": 4,
+              "contribution": -0.0088
+            }
+          ],
+          "persona": {
+            "id": 3,
+            "name": "Confident and Engaged",
+            "description": "Feels at risk, trusts the vaccine and is not worried about side effects. The most vaccinated group; those not yet vaccinated mostly need a prompt.",
+            "outreach_tone": "A short reminder with a specific time and place is usually enough; a direct recommendation from a clinician closes the gap.",
+            "primary_barrier": "needs_reminder"
+          },
+          "base_value": -0.1882
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "P-005",
+      "ok": true,
+      "prediction": {
+        "probability": 0.4292,
+        "label": "unlikely_to_vaccinate",
+        "risk_tier": "medium_priority",
+        "barriers": [
+          "doubts_effectiveness",
+          "low_perceived_risk"
+        ],
+        "primary_barrier": {
+          "code": "doubts_effectiveness",
+          "label": "Doubts that the vaccine works",
+          "question": "opinion_seas_vacc_effective",
+          "value": 2,
+          "contribution": -0.7089
+        },
+        "persona": "Vaccine Skeptic",
+        "input_completeness": 1.0,
+        "warnings": [],
+        "explanation": {
+          "threshold": 0.6,
+          "top_factors": [
+            {
+              "feature": "opinion_seas_vacc_effective",
+              "label": "Opinion: how effective is the seasonal flu vaccine",
+              "value": 2,
+              "contribution": -0.7089,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "doubts_effectiveness"
+            },
+            {
+              "feature": "health_worker",
+              "label": "Is a healthcare worker",
+              "value": 1,
+              "contribution": 0.6641,
+              "direction": "increases",
+              "actionable": false,
+              "barrier_code": null
+            },
+            {
+              "feature": "opinion_seas_risk",
+              "label": "Opinion: risk of getting sick with seasonal flu without the vaccine",
+              "value": 2,
+              "contribution": -0.5905,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "low_perceived_risk"
+            },
+            {
+              "feature": "doctor_recc_seasonal",
+              "label": "A doctor recommended the seasonal flu vaccine",
+              "value": 1,
+              "contribution": 0.4674,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            },
+            {
+              "feature": "age_group",
+              "label": "Age group",
+              "value": "18 - 34 Years",
+              "contribution": -0.377,
+              "direction": "decreases",
+              "actionable": false,
+              "barrier_code": null
+            }
+          ],
+          "barrier_details": [
+            {
+              "code": "doubts_effectiveness",
+              "label": "Doubts that the vaccine works",
+              "question": "opinion_seas_vacc_effective",
+              "value": 2,
+              "contribution": -0.7089
+            },
+            {
+              "code": "low_perceived_risk",
+              "label": "Feels at low risk from flu",
+              "question": "opinion_seas_risk",
+              "value": 2,
+              "contribution": -0.5905
+            }
+          ],
+          "persona": {
+            "id": 0,
+            "name": "Vaccine Skeptic",
+            "description": "Doubts that the seasonal flu vaccine works and sees little personal risk from flu. The least vaccinated group.",
+            "outreach_tone": "Lead with evidence on vaccine effectiveness from a trusted clinician; listen first, avoid pressure, correct misconceptions respectfully.",
+            "primary_barrier": "doubts_effectiveness"
+          },
+          "base_value": -0.1882
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "P-006",
+      "ok": true,
+      "prediction": {
+        "probability": 0.5008,
+        "label": "unlikely_to_vaccinate",
+        "risk_tier": "medium_priority",
+        "barriers": [
+          "access_barrier"
+        ],
+        "primary_barrier": {
+          "code": "access_barrier",
+          "label": "Cost or access barrier",
+          "question": "health_insurance",
+          "value": 0,
+          "contribution": -0.3701
+        },
+        "persona": "Complacent Believer",
+        "input_completeness": 1.0,
+        "warnings": [],
+        "explanation": {
+          "threshold": 0.6,
+          "top_factors": [
+            {
+              "feature": "doctor_recc_seasonal",
+              "label": "A doctor recommended the seasonal flu vaccine",
+              "value": 1,
+              "contribution": 0.8666,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            },
+            {
+              "feature": "opinion_seas_vacc_effective",
+              "label": "Opinion: how effective is the seasonal flu vaccine",
+              "value": 5,
+              "contribution": 0.7212,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            },
+            {
+              "feature": "age_group",
+              "label": "Age group",
+              "value": "18 - 34 Years",
+              "contribution": -0.699,
+              "direction": "decreases",
+              "actionable": false,
+              "barrier_code": null
+            },
+            {
+              "feature": "health_insurance",
+              "label": "Has health insurance",
+              "value": 0,
+              "contribution": -0.3701,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "access_barrier"
+            },
+            {
+              "feature": "chronic_med_condition",
+              "label": "Has a chronic medical condition (e.g. asthma, diabetes, heart disease)",
+              "value": 1,
+              "contribution": 0.1995,
+              "direction": "increases",
+              "actionable": false,
+              "barrier_code": null
+            }
+          ],
+          "barrier_details": [
+            {
+              "code": "access_barrier",
+              "label": "Cost or access barrier",
+              "question": "health_insurance",
+              "value": 0,
+              "contribution": -0.3701
+            }
+          ],
+          "persona": {
+            "id": 1,
+            "name": "Complacent Believer",
+            "description": "Accepts that the vaccine works and is not afraid of it, but feels flu is not a real threat to them. The largest group.",
+            "outreach_tone": "Make the risk personal and concrete (who gets seriously ill, protecting family); make getting vaccinated as convenient as possible.",
+            "primary_barrier": "low_perceived_risk"
+          },
+          "base_value": -0.1882
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "P-007",
+      "ok": true,
+      "prediction": {
+        "probability": 0.4631,
+        "label": "unlikely_to_vaccinate",
+        "risk_tier": "medium_priority",
+        "barriers": [
+          "fears_side_effects",
+          "no_doctor_recommendation",
+          "doubts_effectiveness"
+        ],
+        "primary_barrier": {
+          "code": "fears_side_effects",
+          "label": "Worried about getting sick from the vaccine",
+          "question": "opinion_seas_sick_from_vacc",
+          "value": 5,
+          "contribution": -0.4798
+        },
+        "persona": "Worried but Wary",
+        "input_completeness": 1.0,
+        "warnings": [],
+        "explanation": {
+          "threshold": 0.6,
+          "top_factors": [
+            {
+              "feature": "health_worker",
+              "label": "Is a healthcare worker",
+              "value": 1,
+              "contribution": 0.7849,
+              "direction": "increases",
+              "actionable": false,
+              "barrier_code": null
+            },
+            {
+              "feature": "opinion_seas_sick_from_vacc",
+              "label": "Worry about getting sick from the seasonal flu vaccine",
+              "value": 5,
+              "contribution": -0.4798,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "fears_side_effects"
+            },
+            {
+              "feature": "opinion_seas_risk",
+              "label": "Opinion: risk of getting sick with seasonal flu without the vaccine",
+              "value": 4,
+              "contribution": 0.3282,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            },
+            {
+              "feature": "age_group",
+              "label": "Age group",
+              "value": "35 - 44 Years",
+              "contribution": -0.3126,
+              "direction": "decreases",
+              "actionable": false,
+              "barrier_code": null
+            },
+            {
+              "feature": "doctor_recc_seasonal",
+              "label": "A doctor recommended the seasonal flu vaccine",
+              "value": 0,
+              "contribution": -0.2523,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "no_doctor_recommendation"
+            }
+          ],
+          "barrier_details": [
+            {
+              "code": "fears_side_effects",
+              "label": "Worried about getting sick from the vaccine",
+              "question": "opinion_seas_sick_from_vacc",
+              "value": 5,
+              "contribution": -0.4798
+            },
+            {
+              "code": "no_doctor_recommendation",
+              "label": "No recommendation from a doctor",
+              "question": "doctor_recc_seasonal",
+              "value": 0,
+              "contribution": -0.2523
+            },
+            {
+              "code": "doubts_effectiveness",
+              "label": "Doubts that the vaccine works",
+              "question": "opinion_seas_vacc_effective",
+              "value": 4,
+              "contribution": -0.1319
+            }
+          ],
+          "persona": {
+            "id": 2,
+            "name": "Worried but Wary",
+            "description": "Feels at risk from flu, takes precautions and believes the vaccine works, but is worried about getting sick from the vaccine itself.",
+            "outreach_tone": "Acknowledge the concern; explain that the flu shot cannot cause flu and what the common mild side effects are; reassure with safety data.",
+            "primary_barrier": "fears_side_effects"
+          },
+          "base_value": -0.1882
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "P-008",
+      "ok": true,
+      "prediction": {
+        "probability": 0.5308,
+        "label": "unlikely_to_vaccinate",
+        "risk_tier": "medium_priority",
+        "barriers": [
+          "no_doctor_recommendation"
+        ],
+        "primary_barrier": {
+          "code": "no_doctor_recommendation",
+          "label": "No recommendation from a doctor",
+          "question": "doctor_recc_seasonal",
+          "value": 0,
+          "contribution": -0.2553
+        },
+        "persona": "Confident and Engaged",
+        "input_completeness": 1.0,
+        "warnings": [],
+        "explanation": {
+          "threshold": 0.6,
+          "top_factors": [
+            {
+              "feature": "health_worker",
+              "label": "Is a healthcare worker",
+              "value": 1,
+              "contribution": 0.9252,
+              "direction": "increases",
+              "actionable": false,
+              "barrier_code": null
+            },
+            {
+              "feature": "opinion_seas_risk",
+              "label": "Opinion: risk of getting sick with seasonal flu without the vaccine",
+              "value": 4,
+              "contribution": 0.4462,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            },
+            {
+              "feature": "race",
+              "label": "Race / ethnicity",
+              "value": "Black",
+              "contribution": -0.3981,
+              "direction": "decreases",
+              "actionable": false,
+              "barrier_code": null
+            },
+            {
+              "feature": "age_group",
+              "label": "Age group",
+              "value": "35 - 44 Years",
+              "contribution": -0.3448,
+              "direction": "decreases",
+              "actionable": false,
+              "barrier_code": null
+            },
+            {
+              "feature": "doctor_recc_seasonal",
+              "label": "A doctor recommended the seasonal flu vaccine",
+              "value": 0,
+              "contribution": -0.2553,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "no_doctor_recommendation"
+            }
+          ],
+          "barrier_details": [
+            {
+              "code": "no_doctor_recommendation",
+              "label": "No recommendation from a doctor",
+              "question": "doctor_recc_seasonal",
+              "value": 0,
+              "contribution": -0.2553
+            }
+          ],
+          "persona": {
+            "id": 3,
+            "name": "Confident and Engaged",
+            "description": "Feels at risk, trusts the vaccine and is not worried about side effects. The most vaccinated group; those not yet vaccinated mostly need a prompt.",
+            "outreach_tone": "A short reminder with a specific time and place is usually enough; a direct recommendation from a clinician closes the gap.",
+            "primary_barrier": "needs_reminder"
+          },
+          "base_value": -0.1882
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "P-009",
+      "ok": true,
+      "prediction": {
+        "probability": 0.7639,
+        "label": "likely_to_vaccinate",
+        "risk_tier": "low_priority",
+        "barriers": [
+          "doubts_effectiveness"
+        ],
+        "primary_barrier": {
+          "code": "doubts_effectiveness",
+          "label": "Doubts that the vaccine works",
+          "question": "opinion_seas_vacc_effective",
+          "value": 2,
+          "contribution": -0.2483
+        },
+        "persona": "Vaccine Skeptic",
+        "input_completeness": 1.0,
+        "warnings": [],
+        "explanation": {
+          "threshold": 0.6,
+          "top_factors": [
+            {
+              "feature": "doctor_recc_seasonal",
+              "label": "A doctor recommended the seasonal flu vaccine",
+              "value": 1,
+              "contribution": 0.5455,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            },
+            {
+              "feature": "opinion_seas_vacc_effective",
+              "label": "Opinion: how effective is the seasonal flu vaccine",
+              "value": 2,
+              "contribution": -0.2483,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "doubts_effectiveness"
+            },
+            {
+              "feature": "opinion_seas_risk",
+              "label": "Opinion: risk of getting sick with seasonal flu without the vaccine",
+              "value": 4,
+              "contribution": 0.2254,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            },
+            {
+              "feature": "health_insurance",
+              "label": "Has health insurance",
+              "value": 1,
+              "contribution": 0.2013,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            },
+            {
+              "feature": "opinion_seas_sick_from_vacc",
+              "label": "Worry about getting sick from the seasonal flu vaccine",
+              "value": 1,
+              "contribution": 0.166,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            }
+          ],
+          "barrier_details": [
+            {
+              "code": "doubts_effectiveness",
+              "label": "Doubts that the vaccine works",
+              "question": "opinion_seas_vacc_effective",
+              "value": 2,
+              "contribution": -0.2483
+            }
+          ],
+          "persona": {
+            "id": 0,
+            "name": "Vaccine Skeptic",
+            "description": "Doubts that the seasonal flu vaccine works and sees little personal risk from flu. The least vaccinated group.",
+            "outreach_tone": "Lead with evidence on vaccine effectiveness from a trusted clinician; listen first, avoid pressure, correct misconceptions respectfully.",
+            "primary_barrier": "doubts_effectiveness"
+          },
+          "base_value": -0.1882
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "P-010",
+      "ok": true,
+      "prediction": {
+        "probability": 0.9204,
+        "label": "likely_to_vaccinate",
+        "risk_tier": "low_priority",
+        "barriers": [
+          "needs_reminder"
+        ],
+        "primary_barrier": {
+          "code": "needs_reminder",
+          "label": "Needs a prompt",
+          "question": null,
+          "value": null,
+          "contribution": null
+        },
+        "persona": "Complacent Believer",
+        "input_completeness": 1.0,
+        "warnings": [],
+        "explanation": {
+          "threshold": 0.6,
+          "top_factors": [
+            {
+              "feature": "opinion_seas_vacc_effective",
+              "label": "Opinion: how effective is the seasonal flu vaccine",
+              "value": 5,
+              "contribution": 0.6946,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            },
+            {
+              "feature": "age_group",
+              "label": "Age group",
+              "value": "65+ Years",
+              "contribution": 0.6238,
+              "direction": "increases",
+              "actionable": false,
+              "barrier_code": null
+            },
+            {
+              "feature": "health_worker",
+              "label": "Is a healthcare worker",
+              "value": 1,
+              "contribution": 0.5723,
+              "direction": "increases",
+              "actionable": false,
+              "barrier_code": null
+            },
+            {
+              "feature": "doctor_recc_seasonal",
+              "label": "A doctor recommended the seasonal flu vaccine",
+              "value": 1,
+              "contribution": 0.564,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            },
+            {
+              "feature": "education",
+              "label": "Education level",
+              "value": "< 12 Years",
+              "contribution": -0.3761,
+              "direction": "decreases",
+              "actionable": false,
+              "barrier_code": null
+            }
+          ],
+          "barrier_details": [
+            {
+              "code": "needs_reminder",
+              "label": "Needs a prompt",
+              "question": null,
+              "value": null,
+              "contribution": null
+            }
+          ],
+          "persona": {
+            "id": 1,
+            "name": "Complacent Believer",
+            "description": "Accepts that the vaccine works and is not afraid of it, but feels flu is not a real threat to them. The largest group.",
+            "outreach_tone": "Make the risk personal and concrete (who gets seriously ill, protecting family); make getting vaccinated as convenient as possible.",
+            "primary_barrier": "low_perceived_risk"
+          },
+          "base_value": -0.1882
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "P-011",
+      "ok": true,
+      "prediction": {
+        "probability": 0.9183,
+        "label": "likely_to_vaccinate",
+        "risk_tier": "low_priority",
+        "barriers": [
+          "no_doctor_recommendation"
+        ],
+        "primary_barrier": {
+          "code": "no_doctor_recommendation",
+          "label": "No recommendation from a doctor",
+          "question": "doctor_recc_seasonal",
+          "value": 0,
+          "contribution": -0.2832
+        },
+        "persona": "Worried but Wary",
+        "input_completeness": 1.0,
+        "warnings": [],
+        "explanation": {
+          "threshold": 0.6,
+          "top_factors": [
+            {
+              "feature": "age_group",
+              "label": "Age group",
+              "value": "65+ Years",
+              "contribution": 0.6997,
+              "direction": "increases",
+              "actionable": false,
+              "barrier_code": null
+            },
+            {
+              "feature": "opinion_seas_vacc_effective",
+              "label": "Opinion: how effective is the seasonal flu vaccine",
+              "value": 5,
+              "contribution": 0.5719,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            },
+            {
+              "feature": "opinion_seas_risk",
+              "label": "Opinion: risk of getting sick with seasonal flu without the vaccine",
+              "value": 4,
+              "contribution": 0.4968,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            },
+            {
+              "feature": "doctor_recc_seasonal",
+              "label": "A doctor recommended the seasonal flu vaccine",
+              "value": 0,
+              "contribution": -0.2832,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "no_doctor_recommendation"
+            },
+            {
+              "feature": "health_insurance",
+              "label": "Has health insurance",
+              "value": 1,
+              "contribution": 0.2515,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            }
+          ],
+          "barrier_details": [
+            {
+              "code": "no_doctor_recommendation",
+              "label": "No recommendation from a doctor",
+              "question": "doctor_recc_seasonal",
+              "value": 0,
+              "contribution": -0.2832
+            }
+          ],
+          "persona": {
+            "id": 2,
+            "name": "Worried but Wary",
+            "description": "Feels at risk from flu, takes precautions and believes the vaccine works, but is worried about getting sick from the vaccine itself.",
+            "outreach_tone": "Acknowledge the concern; explain that the flu shot cannot cause flu and what the common mild side effects are; reassure with safety data.",
+            "primary_barrier": "fears_side_effects"
+          },
+          "base_value": -0.1882
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "P-012",
+      "ok": true,
+      "prediction": {
+        "probability": 0.9002,
+        "label": "likely_to_vaccinate",
+        "risk_tier": "low_priority",
+        "barriers": [
+          "needs_reminder"
+        ],
+        "primary_barrier": {
+          "code": "needs_reminder",
+          "label": "Needs a prompt",
+          "question": null,
+          "value": null,
+          "contribution": null
+        },
+        "persona": "Confident and Engaged",
+        "input_completeness": 1.0,
+        "warnings": [],
+        "explanation": {
+          "threshold": 0.6,
+          "top_factors": [
+            {
+              "feature": "age_group",
+              "label": "Age group",
+              "value": "65+ Years",
+              "contribution": 0.7771,
+              "direction": "increases",
+              "actionable": false,
+              "barrier_code": null
+            },
+            {
+              "feature": "doctor_recc_seasonal",
+              "label": "A doctor recommended the seasonal flu vaccine",
+              "value": 1,
+              "contribution": 0.6624,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            },
+            {
+              "feature": "opinion_seas_risk",
+              "label": "Opinion: risk of getting sick with seasonal flu without the vaccine",
+              "value": 4,
+              "contribution": 0.4239,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            },
+            {
+              "feature": "opinion_seas_vacc_effective",
+              "label": "Opinion: how effective is the seasonal flu vaccine",
+              "value": 4,
+              "contribution": 0.2755,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            },
+            {
+              "feature": "health_insurance",
+              "label": "Has health insurance",
+              "value": 1,
+              "contribution": 0.2269,
+              "direction": "increases",
+              "actionable": true,
+              "barrier_code": null
+            }
+          ],
+          "barrier_details": [
+            {
+              "code": "needs_reminder",
+              "label": "Needs a prompt",
+              "question": null,
+              "value": null,
+              "contribution": null
+            }
+          ],
+          "persona": {
+            "id": 3,
+            "name": "Confident and Engaged",
+            "description": "Feels at risk, trusts the vaccine and is not worried about side effects. The most vaccinated group; those not yet vaccinated mostly need a prompt.",
+            "outreach_tone": "A short reminder with a specific time and place is usually enough; a direct recommendation from a clinician closes the gap.",
+            "primary_barrier": "needs_reminder"
+          },
+          "base_value": -0.1882
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "P-013",
+      "ok": true,
+      "prediction": {
+        "probability": 0.2071,
+        "label": "unlikely_to_vaccinate",
+        "risk_tier": "high_priority",
+        "barriers": [
+          "doubts_effectiveness",
+          "low_perceived_risk",
+          "fears_side_effects"
+        ],
+        "primary_barrier": {
+          "code": "doubts_effectiveness",
+          "label": "Doubts that the vaccine works",
+          "question": "opinion_seas_vacc_effective",
+          "value": 4,
+          "contribution": -0.3993
+        },
+        "persona": "Worried but Wary",
+        "input_completeness": 0.5385,
+        "warnings": [
+          "low_completeness",
+          "key_question_unanswered"
+        ],
+        "explanation": {
+          "threshold": 0.6,
+          "top_factors": [
+            {
+              "feature": "age_group",
+              "label": "Age group",
+              "value": "18 - 34 Years",
+              "contribution": -0.427,
+              "direction": "decreases",
+              "actionable": false,
+              "barrier_code": null
+            },
+            {
+              "feature": "opinion_seas_vacc_effective",
+              "label": "Opinion: how effective is the seasonal flu vaccine",
+              "value": 4,
+              "contribution": -0.3993,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "doubts_effectiveness"
+            },
+            {
+              "feature": "opinion_seas_risk",
+              "label": "Opinion: risk of getting sick with seasonal flu without the vaccine",
+              "value": 2,
+              "contribution": -0.3316,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "low_perceived_risk"
+            },
+            {
+              "feature": "opinion_seas_sick_from_vacc",
+              "label": "Worry about getting sick from the seasonal flu vaccine",
+              "value": 4,
+              "contribution": -0.095,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "fears_side_effects"
+            },
+            {
+              "feature": "health_worker",
+              "label": "Is a healthcare worker",
+              "value": null,
+              "contribution": -0.0928,
+              "direction": "decreases",
+              "actionable": false,
+              "barrier_code": null
+            }
+          ],
+          "barrier_details": [
+            {
+              "code": "doubts_effectiveness",
+              "label": "Doubts that the vaccine works",
+              "question": "opinion_seas_vacc_effective",
+              "value": 4,
+              "contribution": -0.3993
+            },
+            {
+              "code": "low_perceived_risk",
+              "label": "Feels at low risk from flu",
+              "question": "opinion_seas_risk",
+              "value": 2,
+              "contribution": -0.3316
+            },
+            {
+              "code": "fears_side_effects",
+              "label": "Worried about getting sick from the vaccine",
+              "question": "opinion_seas_sick_from_vacc",
+              "value": 4,
+              "contribution": -0.095
+            }
+          ],
+          "persona": {
+            "id": 2,
+            "name": "Worried but Wary",
+            "description": "Feels at risk from flu, takes precautions and believes the vaccine works, but is worried about getting sick from the vaccine itself.",
+            "outreach_tone": "Acknowledge the concern; explain that the flu shot cannot cause flu and what the common mild side effects are; reassure with safety data.",
+            "primary_barrier": "fears_side_effects"
+          },
+          "base_value": -0.1882
+        }
+      },
+      "error": null
+    },
+    {
+      "id": "P-014",
+      "ok": true,
+      "prediction": {
+        "probability": 0.2765,
+        "label": "unlikely_to_vaccinate",
+        "risk_tier": "high_priority",
+        "barriers": [
+          "no_doctor_recommendation"
+        ],
+        "primary_barrier": {
+          "code": "no_doctor_recommendation",
+          "label": "No recommendation from a doctor",
+          "question": "doctor_recc_seasonal",
+          "value": 0,
+          "contribution": -0.2941
+        },
+        "persona": null,
+        "input_completeness": 0.5385,
+        "warnings": [
+          "low_completeness",
+          "key_question_unanswered",
+          "persona_unavailable"
+        ],
+        "explanation": {
+          "threshold": 0.6,
+          "top_factors": [
+            {
+              "feature": "doctor_recc_seasonal",
+              "label": "A doctor recommended the seasonal flu vaccine",
+              "value": 0,
+              "contribution": -0.2941,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": "no_doctor_recommendation"
+            },
+            {
+              "feature": "age_group",
+              "label": "Age group",
+              "value": "45 - 54 Years",
+              "contribution": -0.2835,
+              "direction": "decreases",
+              "actionable": false,
+              "barrier_code": null
+            },
+            {
+              "feature": "opinion_seas_vacc_effective",
+              "label": "Opinion: how effective is the seasonal flu vaccine",
+              "value": null,
+              "contribution": -0.1936,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": null
+            },
+            {
+              "feature": "opinion_seas_risk",
+              "label": "Opinion: risk of getting sick with seasonal flu without the vaccine",
+              "value": null,
+              "contribution": -0.1085,
+              "direction": "decreases",
+              "actionable": true,
+              "barrier_code": null
+            },
+            {
+              "feature": "health_worker",
+              "label": "Is a healthcare worker",
+              "value": null,
+              "contribution": -0.1069,
+              "direction": "decreases",
+              "actionable": false,
+              "barrier_code": null
+            }
+          ],
+          "barrier_details": [
+            {
+              "code": "no_doctor_recommendation",
+              "label": "No recommendation from a doctor",
+              "question": "doctor_recc_seasonal",
+              "value": 0,
+              "contribution": -0.2941
+            }
+          ],
+          "persona": null,
+          "base_value": -0.1882
+        }
+      },
+      "error": null
+    }
+  ]
+}

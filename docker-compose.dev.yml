@@ -1,0 +1,68 @@
+# Local development stack: builds backend and frontend from local Dockerfiles and
+# exposes MongoDB on localhost:27017 for host-based development and evaluations.
+#
+# Start only the database (for host-run uvicorn / next dev):
+#   docker compose -f docker-compose.dev.yml up -d mongodb
+# Build and start the full stack locally:
+#   docker compose -f docker-compose.dev.yml up --build -d
+
+name: vaxreach-dev
+
+services:
+  mongodb:
+    image: mongodb/mongodb-atlas-local:9.0.4
+    hostname: mongodb
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+      # mongot keeps the vector and full-text indexes here; without this volume
+      # the search indexes are lost when the container is recreated.
+      - mongodb_mongot:/data/mongot
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/runner", "healthcheck"]
+      interval: 10s
+      timeout: 10s
+      start_period: 25s
+      retries: 12
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/?directConnection=true
+      MONGODB_DB: ${MONGODB_DB:-vaxreach}
+      PREDICTION_API_URL: http://backend:8000
+      AGENT_TIMEOUT_S: ${AGENT_TIMEOUT_S:-150}
+      AGENT_MAX_CONCURRENCY: ${AGENT_MAX_CONCURRENCY:-4}
+      QA_MAX_CONCURRENCY: ${QA_MAX_CONCURRENCY:-8}
+      SEARCH_MAX_CONCURRENCY: ${SEARCH_MAX_CONCURRENCY:-16}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    environment:
+      BACKEND_URL: http://backend:8000
+      AGENT_TIMEOUT_S: ${AGENT_TIMEOUT_S:-150}
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  mongodb_data:
+  mongodb_config:
+  mongodb_mongot:

@@ -1,0 +1,67 @@
+{
+  "status": "ok",
+  "version": "1.0.0",
+  "checks": {
+    "model": {
+      "status": "ok",
+      "model_version": "seasonal-lgbm-1.1.0",
+      "trained_at": "2026-11-19",
+      "library_versions_match": true
+    },
+    "database": {
+      "status": "ok",
+      "database": "vaxreach_e2e"
+    },
+    "knowledge_base": {
+      "status": "ready",
+      "documents": 38,
+      "chunks": 376,
+      "build_id": "64fbffd5b1c3979b",
+      "embedding": {
+        "provider": "dashscope",
+        "model": "text-embedding-v4",
+        "dimensions": 1024
+      },
+      "search_methods": [
+        "vector",
+        "hybrid",
+        "keyword"
+      ]
+    },
+    "llm": {
+      "status": "ok",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "verified_with_real_key": true
+    },
+    "embedding": {
+      "status": "ok",
+      "provider": "dashscope",
+      "model": "text-embedding-v4",
+      "verified_with_real_key": true,
+      "dimensions": 1024
+    }
+  },
+  "capabilities": {
+    "prediction": {
+      "available": true,
+      "reason": null,
+      "method": null
+    },
+    "knowledge_search": {
+      "available": true,
+      "reason": null,
+      "method": "vector"
+    },
+    "qa": {
+      "available": true,
+      "reason": null,
+      "method": null
+    },
+    "agent": {
+      "available": true,
+      "reason": null,
+      "method": null
+    }
+  }
+}

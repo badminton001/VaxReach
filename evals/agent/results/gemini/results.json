@@ -1,0 +1,1954 @@
+{
+  "generated": "2026-11-18",
+  "runs": [
+    {
+      "scenario": "S01",
+      "pass": 1,
+      "ok": true,
+      "problems": [],
+      "status": "completed",
+      "intent": "outreach_plan",
+      "seconds": 11.8,
+      "first_event_s": 0.5,
+      "llm_calls": 7,
+      "tool_calls": 9,
+      "events": {
+        "start": 1,
+        "step": 8,
+        "tool_call": 9,
+        "tool_result": 9,
+        "token": 24,
+        "final": 1
+      },
+      "answer": "This resident is a high priority for outreach, with an estimated vaccination probability of 22%. The main barriers are being very worried about getting sick from the vaccine, viewing their personal risk of flu as somewhat low, and holding some doubts about how well the vaccine works. The approach is to take their concerns about side effects seriously with reassuring safety facts, make the risks of the flu concrete and personal, and build on their view that the vaccine is somewhat effective. Nurse Lee should follow up with this resident next Monday, November 23, 2026.",
+      "talking_points": [
+        {
+          "barrier_code": "fears_side_effects",
+          "text": "Acknowledge your worry about side effects, and note that flu vaccines cannot cause the flu and that side effects are typically mild and go away on their own within a few days [1].",
+          "grounded": true
+        },
+        {
+          "barrier_code": "low_perceived_risk",
+          "text": "Remember that anyone can get the flu and experience serious complications, making annual vaccination the best way to reduce the risk of illness and hospitalization [2].",
+          "grounded": true
+        },
+        {
+          "barrier_code": "doubts_effectiveness",
+          "text": "Build on your understanding that the vaccine is somewhat effective by noting that annual vaccination is the best way to help reduce the risk of flu and its complications [2].",
+          "grounded": true
+        }
+      ],
+      "recommended_actions": [
+        "Schedule a follow-up call for Nurse Lee on Monday, November 23, 2026."
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "cdc-flu-vaccine-safety-overview#000",
+          "title": "Flu Vaccine Safety"
+        },
+        {
+          "n": 2,
+          "chunk_id": "cdc-flu-vaccine-key-facts#001",
+          "title": "Key Facts About Seasonal Flu Vaccine"
+        }
+      ],
+      "actions": [
+        {
+          "type": "save_outreach_plan",
+          "ok": true,
+          "id": "plan_76a2beed0ea414c1",
+          "error": null,
+          "by": "model"
+        },
+        {
+          "type": "create_followup_task",
+          "ok": true,
+          "id": "task_d51d9ec4dc21deb9",
+          "error": null,
+          "by": "model"
+        },
+        {
+          "type": "create_pdf_brief",
+          "ok": true,
+          "id": "file_9f4e1449d7eb8662",
+          "error": null,
+          "by": "model",
+          "url": "/api/v1/files/file_9f4e1449d7eb8662"
+        },
+        {
+          "type": "create_calendar_file",
+          "ok": true,
+          "id": "file_ab23ede7ffe78398",
+          "error": null,
+          "by": "model",
+          "url": "/api/v1/files/file_ab23ede7ffe78398"
+        }
+      ],
+      "records": {
+        "prediction_id": "pred_96080afaa27d4e46",
+        "outreach_plan_id": "plan_76a2beed0ea414c1",
+        "followup_task_id": "task_d51d9ec4dc21deb9",
+        "followup_task": {
+          "owner": "Nurse Lee",
+          "due_date": "2026-11-23",
+          "description": "Follow-up call with resident P-003 to discuss flu vaccination concerns and answer questions.",
+          "status": "open"
+        },
+        "files": [
+          {
+            "kind": "pdf_brief",
+            "file_id": "file_9f4e1449d7eb8662",
+            "filename": "vaxreach-brief-P-003-2026-11-18.pdf",
+            "url": "/api/v1/files/file_9f4e1449d7eb8662",
+            "size": 2622
+          },
+          {
+            "kind": "calendar",
+            "file_id": "file_ab23ede7ffe78398",
+            "filename": "vaxreach-follow-up-P-003-2026-11-23.ics",
+            "url": "/api/v1/files/file_ab23ede7ffe78398",
+            "size": 662
+          }
+        ]
+      },
+      "warnings": [],
+      "outage_triggered_at_ms": null,
+      "run_id": "run_6ef1c1c4f04c4bbb",
+      "tools_used": {
+        "predict": true,
+        "search": true,
+        "save": true,
+        "task": true
+      },
+      "fallbacks": [],
+      "tool_selection_correct": true,
+      "model_chose_all_tools": true,
+      "invalid_citations": 0,
+      "first_draft_problems": [],
+      "invalid_numbers_written": 0,
+      "rewrites": 0,
+      "citation_count": 2,
+      "rule_violations": [],
+      "files": [
+        "calendar",
+        "pdf_brief"
+      ],
+      "actions_in_db": true,
+      "queries": [
+        "can the flu shot give you the flu flu vaccine safety and common side effects",
+        "addressing concerns about vaccine side effects communication",
+        "burden of seasonal flu illness hospitalisation and death who is at higher risk",
+        "why healthy adults should get a flu vaccine communication"
+      ],
+      "sentences_removed": []
+    },
+    {
+      "scenario": "S02",
+      "pass": 1,
+      "ok": true,
+      "problems": [],
+      "status": "completed",
+      "intent": "outreach_plan",
+      "seconds": 11.3,
+      "first_event_s": 0.01,
+      "llm_calls": 7,
+      "tool_calls": 9,
+      "events": {
+        "start": 1,
+        "step": 8,
+        "tool_call": 9,
+        "tool_result": 9,
+        "token": 21,
+        "final": 1
+      },
+      "answer": "This resident is a medium priority with an estimated 48% probability of vaccinating. Their main hurdles are strong worries about side effects, the absence of a doctor's recommendation, and viewing the vaccine as only somewhat effective. The approach is to take their concerns seriously, share reassuring safety facts, and build on the positive view that the vaccine offers some protection. Providing a clear professional recommendation can help support an informed choice. An outreach worker should follow up to address remaining questions.",
+      "talking_points": [
+        {
+          "barrier_code": "fears_side_effects",
+          "text": "I understand you are very worried about side effects, but flu vaccines cannot cause the flu and any common reactions like mild soreness or fatigue usually go away on their own within a few days [1][2].",
+          "grounded": true
+        },
+        {
+          "barrier_code": "no_doctor_recommendation",
+          "text": "A clear recommendation from a healthcare professional is an important factor in deciding to get vaccinated [3].",
+          "grounded": true
+        },
+        {
+          "barrier_code": "doubts_effectiveness",
+          "text": "Building on your view that the vaccine is somewhat effective, studies show that vaccination can reduce the severity of illness even if you still get sick [4].",
+          "grounded": true
+        }
+      ],
+      "recommended_actions": [
+        "Call the resident in 1 week to discuss their concerns and share local vaccination options."
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "cdc-flu-vaccine-safety-overview#000",
+          "title": "Flu Vaccine Safety"
+        },
+        {
+          "n": 2,
+          "chunk_id": "cdc-adult-vaccination-reasons#004",
+          "title": "5 Reasons It Is Important for Adults to Get Vaccinated"
+        },
+        {
+          "n": 3,
+          "chunk_id": "cdc-hcp-strong-recommendation#000",
+          "title": "Talking About Influenza Vaccination (making a strong vaccine recommendation)"
+        },
+        {
+          "n": 4,
+          "chunk_id": "cdc-flu-misconceptions#004",
+          "title": "Misconceptions About Seasonal Flu and Flu Vaccines"
+        }
+      ],
+      "actions": [
+        {
+          "type": "save_outreach_plan",
+          "ok": true,
+          "id": "plan_97559d3d7e968f96",
+          "error": null,
+          "by": "model"
+        },
+        {
+          "type": "create_followup_task",
+          "ok": true,
+          "id": "task_2953a5b9fe8c674e",
+          "error": null,
+          "by": "model"
+        },
+        {
+          "type": "create_pdf_brief",
+          "ok": true,
+          "id": "file_0d863eec855fa948",
+          "error": null,
+          "by": "model",
+          "url": "/api/v1/files/file_0d863eec855fa948"
+        },
+        {
+          "type": "create_calendar_file",
+          "ok": true,
+          "id": "file_15bc79e825d800e4",
+          "error": null,
+          "by": "model",
+          "url": "/api/v1/files/file_15bc79e825d800e4"
+        }
+      ],
+      "records": {
+        "prediction_id": "pred_06e9d4a1a5f44798",
+        "outreach_plan_id": "plan_97559d3d7e968f96",
+        "followup_task_id": "task_2953a5b9fe8c674e",
+        "followup_task": {
+          "owner": "Outreach team",
+          "due_date": "2026-11-25",
+          "description": "Call the resident to discuss concerns and share local vaccination options.",
+          "status": "open"
+        },
+        "files": [
+          {
+            "kind": "pdf_brief",
+            "file_id": "file_0d863eec855fa948",
+            "filename": "vaxreach-brief-P-007-2026-11-18.pdf",
+            "url": "/api/v1/files/file_0d863eec855fa948",
+            "size": 2733
+          },
+          {
+            "kind": "calendar",
+            "file_id": "file_15bc79e825d800e4",
+            "filename": "vaxreach-follow-up-P-007-2026-11-25.ics",
+            "url": "/api/v1/files/file_15bc79e825d800e4",
+            "size": 650
+          }
+        ]
+      },
+      "warnings": [],
+      "outage_triggered_at_ms": null,
+      "run_id": "run_2f022e67215549fd",
+      "tools_used": {
+        "predict": true,
+        "search": true,
+        "save": true,
+        "task": true
+      },
+      "fallbacks": [],
+      "tool_selection_correct": true,
+      "model_chose_all_tools": true,
+      "invalid_citations": 0,
+      "first_draft_problems": [],
+      "invalid_numbers_written": 0,
+      "rewrites": 0,
+      "citation_count": 4,
+      "rule_violations": [],
+      "files": [
+        "calendar",
+        "pdf_brief"
+      ],
+      "actions_in_db": true,
+      "queries": [
+        "can the flu shot give you the flu; flu vaccine safety and common side effects",
+        "addressing concerns about vaccine side effects and getting sick from the flu shot",
+        "how to make a strong flu vaccine recommendation provider recommendation",
+        "provider recommendation and reminder interventions to increase vaccination"
+      ],
+      "sentences_removed": []
+    },
+    {
+      "scenario": "S03",
+      "pass": 1,
+      "ok": true,
+      "problems": [],
+      "status": "completed",
+      "intent": "outreach_plan",
+      "seconds": 8.0,
+      "first_event_s": 0.03,
+      "llm_calls": 7,
+      "tool_calls": 6,
+      "events": {
+        "start": 1,
+        "step": 8,
+        "tool_call": 6,
+        "tool_result": 6,
+        "token": 20,
+        "final": 1
+      },
+      "answer": "This resident has a low priority for outreach with a high probability of vaccinating at approximately 92%. The primary barrier is that the resident simply needs a prompt, as a reminder and a convenient opportunity are sufficient. The recommended approach is to provide a straightforward reminder and highlight convenient options for receiving the vaccination. There is no need for an extensive persuasion campaign. Client reminder systems are an effective evidence-based strategy to prompt individuals when vaccinations are due [1][2].",
+      "talking_points": [
+        {
+          "barrier_code": "needs_reminder",
+          "text": "It is time to get your seasonal flu vaccination, and a quick reminder can help make it easy to schedule your visit [1][2].",
+          "grounded": true
+        }
+      ],
+      "recommended_actions": [
+        "Send a friendly reminder message or notification regarding the seasonal flu vaccine by next week.",
+        "Provide information on convenient local vaccination locations and scheduling options."
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "cpstf-client-reminders#003",
+          "title": "Increasing Appropriate Vaccination: Client Reminder and Recall Systems"
+        },
+        {
+          "n": 2,
+          "chunk_id": "cpstf-client-reminders#000",
+          "title": "Increasing Appropriate Vaccination: Client Reminder and Recall Systems"
+        }
+      ],
+      "actions": [
+        {
+          "type": "save_outreach_plan",
+          "ok": true,
+          "id": "plan_0c9a58fc66134376",
+          "error": null,
+          "by": "model"
+        },
+        {
+          "type": "create_followup_task",
+          "ok": true,
+          "id": "task_02c9e74fa8b285e8",
+          "error": null,
+          "by": "model"
+        },
+        {
+          "type": "create_pdf_brief",
+          "ok": true,
+          "id": "file_d306bfd8e9a49642",
+          "error": null,
+          "by": "model",
+          "url": "/api/v1/files/file_d306bfd8e9a49642"
+        },
+        {
+          "type": "create_calendar_file",
+          "ok": true,
+          "id": "file_e888199c32ec329d",
+          "error": null,
+          "by": "model",
+          "url": "/api/v1/files/file_e888199c32ec329d"
+        }
+      ],
+      "records": {
+        "prediction_id": "pred_30225a25f5da44dd",
+        "outreach_plan_id": "plan_0c9a58fc66134376",
+        "followup_task_id": "task_02c9e74fa8b285e8",
+        "followup_task": {
+          "owner": "Outreach team",
+          "due_date": "2026-12-02",
+          "description": "Send a friendly reminder message regarding the seasonal flu vaccine and provide convenient local vaccination locations.",
+          "status": "open"
+        },
+        "files": [
+          {
+            "kind": "pdf_brief",
+            "file_id": "file_d306bfd8e9a49642",
+            "filename": "vaxreach-brief-P-010-2026-11-18.pdf",
+            "url": "/api/v1/files/file_d306bfd8e9a49642",
+            "size": 2472
+          },
+          {
+            "kind": "calendar",
+            "file_id": "file_e888199c32ec329d",
+            "filename": "vaxreach-follow-up-P-010-2026-12-02.ics",
+            "url": "/api/v1/files/file_e888199c32ec329d",
+            "size": 695
+          }
+        ]
+      },
+      "warnings": [],
+      "outage_triggered_at_ms": null,
+      "run_id": "run_ffdfcafdb65241b1",
+      "tools_used": {
+        "predict": true,
+        "search": true,
+        "save": true,
+        "task": true
+      },
+      "fallbacks": [],
+      "tool_selection_correct": true,
+      "model_chose_all_tools": true,
+      "invalid_citations": 0,
+      "first_draft_problems": [],
+      "invalid_numbers_written": 0,
+      "rewrites": 0,
+      "citation_count": 2,
+      "rule_violations": [],
+      "files": [
+        "calendar",
+        "pdf_brief"
+      ],
+      "actions_in_db": true,
+      "queries": [
+        "client reminder and recall systems for vaccination timing convenient places"
+      ],
+      "sentences_removed": []
+    },
+    {
+      "scenario": "S04",
+      "pass": 1,
+      "ok": true,
+      "problems": [],
+      "status": "completed",
+      "intent": "outreach_plan",
+      "seconds": 9.8,
+      "first_event_s": 0.03,
+      "llm_calls": 7,
+      "tool_calls": 7,
+      "events": {
+        "start": 1,
+        "step": 8,
+        "tool_call": 7,
+        "tool_result": 7,
+        "token": 21,
+        "final": 1
+      },
+      "answer": "This resident is a high priority for outreach, with an estimated vaccination probability of 30.0%. Their main barrier is that they have not received a recommendation for the seasonal flu vaccine from a doctor. Since no health professional has recommended it yet, the approach should focus on encouraging them to discuss vaccination with their healthcare provider, who is best equipped to provide personalized advice [1]. We should also share reasons why the vaccine is beneficial and explain how to access vaccination services.",
+      "talking_points": [
+        {
+          "barrier_code": "no_doctor_recommendation",
+          "text": "Research shows that a strong recommendation from a healthcare professional is an important factor in deciding to get vaccinated, and your doctor is best equipped to give you advice based on your specific circumstances [1].",
+          "grounded": true
+        }
+      ],
+      "recommended_actions": [
+        "Send a friendly text message reminder this week suggesting they speak with their doctor about the flu vaccine.",
+        "Follow up with a phone call in 1 to 2 weeks to discuss any questions about getting vaccinated."
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "cdc-hcp-strong-recommendation#000",
+          "title": "Talking About Influenza Vaccination (making a strong vaccine recommendation)"
+        }
+      ],
+      "actions": [
+        {
+          "type": "save_outreach_plan",
+          "ok": true,
+          "id": "plan_888d28ec468efcfa",
+          "error": null,
+          "by": "model"
+        },
+        {
+          "type": "create_followup_task",
+          "ok": true,
+          "id": "task_4c0eb00d12db095a",
+          "error": null,
+          "by": "model"
+        },
+        {
+          "type": "create_pdf_brief",
+          "ok": true,
+          "id": "file_5a8a56dd91570c4f",
+          "error": null,
+          "by": "model",
+          "url": "/api/v1/files/file_5a8a56dd91570c4f"
+        },
+        {
+          "type": "create_calendar_file",
+          "ok": true,
+          "id": "file_228b9c325eb7986c",
+          "error": null,
+          "by": "model",
+          "url": "/api/v1/files/file_228b9c325eb7986c"
+        }
+      ],
+      "records": {
+        "prediction_id": "pred_235e4d1b3d574549",
+        "outreach_plan_id": "plan_888d28ec468efcfa",
+        "followup_task_id": "task_4c0eb00d12db095a",
+        "followup_task": {
+          "owner": "Outreach team",
+          "due_date": "2026-11-21",
+          "description": "Send a friendly text message reminder suggesting they speak with their doctor about the flu vaccine, and follow up with a phone call in 1 to 2 weeks.",
+          "status": "open"
+        },
+        "files": [
+          {
+            "kind": "pdf_brief",
+            "file_id": "file_5a8a56dd91570c4f",
+            "filename": "vaxreach-brief-P-014-2026-11-18.pdf",
+            "url": "/api/v1/files/file_5a8a56dd91570c4f",
+            "size": 2477
+          },
+          {
+            "kind": "calendar",
+            "file_id": "file_228b9c325eb7986c",
+            "filename": "vaxreach-follow-up-P-014-2026-11-21.ics",
+            "url": "/api/v1/files/file_228b9c325eb7986c",
+            "size": 727
+          }
+        ]
+      },
+      "warnings": [],
+      "outage_triggered_at_ms": null,
+      "run_id": "run_e1f5c5e83db94f79",
+      "tools_used": {
+        "predict": true,
+        "search": true,
+        "save": true,
+        "task": true
+      },
+      "fallbacks": [],
+      "tool_selection_correct": true,
+      "model_chose_all_tools": true,
+      "invalid_citations": 0,
+      "first_draft_problems": [],
+      "invalid_numbers_written": 0,
+      "rewrites": 0,
+      "citation_count": 1,
+      "rule_violations": [],
+      "files": [
+        "calendar",
+        "pdf_brief"
+      ],
+      "actions_in_db": true,
+      "queries": [
+        "provider recommendation and reminder interventions to increase vaccination",
+        "how to make a strong flu vaccine recommendation"
+      ],
+      "sentences_removed": []
+    },
+    {
+      "scenario": "S05",
+      "pass": 1,
+      "ok": true,
+      "problems": [],
+      "status": "completed",
+      "intent": "outreach_plan",
+      "seconds": 12.3,
+      "first_event_s": 0.04,
+      "llm_calls": 7,
+      "tool_calls": 9,
+      "events": {
+        "start": 1,
+        "step": 8,
+        "tool_call": 9,
+        "tool_result": 9,
+        "token": 16,
+        "final": 1
+      },
+      "answer": "This resident is a high priority with a 13.7% probability of vaccinating. The main barriers are lacking health insurance, not receiving a doctor's recommendation, and having doubts about effectiveness. To address this, provide information on where to get vaccinated without health insurance, encourage a discussion with a healthcare provider for a direct recommendation, and reinforce their view that the vaccine is somewhat effective.",
+      "talking_points": [
+        {
+          "barrier_code": "access_barrier",
+          "text": "Even if you don't have health insurance or a regular doctor, you can get a flu vaccine at places like a health department, pharmacy, urgent care clinic, or community health center [1].",
+          "grounded": true
+        },
+        {
+          "barrier_code": "no_doctor_recommendation",
+          "text": "A strong recommendation from a healthcare professional is an important factor in deciding to get vaccinated [2].",
+          "grounded": true
+        },
+        {
+          "barrier_code": "doubts_effectiveness",
+          "text": "Since you feel the vaccine is somewhat effective, it helps to know that vaccination can make illness less severe and potentially prevent hospital stays [3].",
+          "grounded": true
+        }
+      ],
+      "recommended_actions": [
+        "Call or message the resident within the next 3 days to discuss where they can get vaccinated locally.",
+        "Provide a list of nearby clinics, pharmacies, or health departments that offer flu vaccines.",
+        "Suggest that the resident consult their doctor or a local provider for a personal vaccination recommendation."
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "cdc-flu-vaccine-key-facts#009",
+          "title": "Key Facts About Seasonal Flu Vaccine"
+        },
+        {
+          "n": 2,
+          "chunk_id": "cdc-hcp-strong-recommendation#000",
+          "title": "Talking About Influenza Vaccination (making a strong vaccine recommendation)"
+        },
+        {
+          "n": 3,
+          "chunk_id": "cdc-hcp-strong-recommendation#002",
+          "title": "Talking About Influenza Vaccination (making a strong vaccine recommendation)"
+        }
+      ],
+      "actions": [
+        {
+          "type": "save_outreach_plan",
+          "ok": true,
+          "id": "plan_17bc1867116a299f",
+          "error": null,
+          "by": "model"
+        },
+        {
+          "type": "create_followup_task",
+          "ok": true,
+          "id": "task_75d5deb83d7313f5",
+          "error": null,
+          "by": "model"
+        },
+        {
+          "type": "create_pdf_brief",
+          "ok": true,
+          "id": "file_032b9617bc75cd53",
+          "error": null,
+          "by": "model",
+          "url": "/api/v1/files/file_032b9617bc75cd53"
+        },
+        {
+          "type": "create_calendar_file",
+          "ok": true,
+          "id": "file_3111321e46545c20",
+          "error": null,
+          "by": "model",
+          "url": "/api/v1/files/file_3111321e46545c20"
+        }
+      ],
+      "records": {
+        "prediction_id": "pred_08ff8690160d4d2e",
+        "outreach_plan_id": "plan_17bc1867116a299f",
+        "followup_task_id": "task_75d5deb83d7313f5",
+        "followup_task": {
+          "owner": "Outreach team",
+          "due_date": "2026-11-21",
+          "description": "Call or message the resident within the next 3 days to discuss where they can get vaccinated locally, provide a list of nearby clinics or pharmacies, and suggest consulting a local provider.",
+          "status": "open"
+        },
+        "files": [
+          {
+            "kind": "pdf_brief",
+            "file_id": "file_032b9617bc75cd53",
+            "filename": "vaxreach-brief-P-004-2026-11-18.pdf",
+            "url": "/api/v1/files/file_032b9617bc75cd53",
+            "size": 2715
+          },
+          {
+            "kind": "calendar",
+            "file_id": "file_3111321e46545c20",
+            "filename": "vaxreach-follow-up-P-004-2026-11-21.ics",
+            "url": "/api/v1/files/file_3111321e46545c20",
+            "size": 772
+          }
+        ]
+      },
+      "warnings": [],
+      "outage_triggered_at_ms": null,
+      "run_id": "run_0fb10a5ac8134acf",
+      "tools_used": {
+        "predict": true,
+        "search": true,
+        "save": true,
+        "task": true
+      },
+      "fallbacks": [],
+      "tool_selection_correct": true,
+      "model_chose_all_tools": true,
+      "invalid_citations": 0,
+      "first_draft_problems": [],
+      "invalid_numbers_written": 0,
+      "rewrites": 0,
+      "citation_count": 3,
+      "rule_violations": [],
+      "files": [
+        "calendar",
+        "pdf_brief"
+      ],
+      "actions_in_db": true,
+      "queries": [
+        "reducing out-of-pocket costs for vaccination free or low-cost flu vaccine and where to get vaccinated",
+        "how to talk about cost and access barriers to vaccination",
+        "provider recommendation and reminder interventions to increase vaccination",
+        "how to make a strong flu vaccine recommendation"
+      ],
+      "sentences_removed": []
+    },
+    {
+      "scenario": "S06",
+      "pass": 1,
+      "ok": true,
+      "problems": [],
+      "status": "completed",
+      "intent": "knowledge_question",
+      "seconds": 13.7,
+      "first_event_s": 0.03,
+      "llm_calls": 5,
+      "tool_calls": 3,
+      "events": {
+        "start": 1,
+        "step": 8,
+        "tool_call": 3,
+        "tool_result": 3,
+        "token": 13,
+        "final": 1
+      },
+      "answer": "The live attenuated influenza vaccine (nasal spray) is not recommended for persons aged 5 years or older who have asthma [1][2]. Therefore, the nasal spray is generally not recommended for a 30-year-old with asthma [1][2]. You should advise her to check with her doctor or vaccination provider about alternative vaccine options [1][2].",
+      "talking_points": [],
+      "recommended_actions": [
+        "Suggest she consults her doctor or vaccination provider to discuss suitable flu vaccine options."
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "cdc-acip-mmwr-2025-26#027",
+          "title": "Prevention and Control of Seasonal Influenza with Vaccines: Recommendations of the ACIP - United States, 2025-26 Influenza Season (MMWR 74(32))"
+        },
+        {
+          "n": 2,
+          "chunk_id": "cdc-vis-flu-live#002",
+          "title": "Vaccine Information Statement: Influenza (Flu) Vaccine (Live, Intranasal)"
+        }
+      ],
+      "actions": [
+        {
+          "type": "save_outreach_plan",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        },
+        {
+          "type": "create_followup_task",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        },
+        {
+          "type": "create_pdf_brief",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        },
+        {
+          "type": "create_calendar_file",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        }
+      ],
+      "records": {
+        "prediction_id": null,
+        "outreach_plan_id": null,
+        "followup_task_id": null,
+        "followup_task": null,
+        "files": []
+      },
+      "warnings": [],
+      "outage_triggered_at_ms": null,
+      "run_id": "run_d1c50b48d7334c18",
+      "tools_used": {
+        "predict": false,
+        "search": true,
+        "save": false,
+        "task": false
+      },
+      "fallbacks": [],
+      "tool_selection_correct": true,
+      "model_chose_all_tools": true,
+      "invalid_citations": 0,
+      "first_draft_problems": [],
+      "invalid_numbers_written": 0,
+      "rewrites": 0,
+      "citation_count": 2,
+      "rule_violations": [],
+      "files": [],
+      "actions_in_db": null,
+      "queries": [
+        "nasal spray flu vaccine asthma contraindications CDC age limits",
+        "nasal spray vaccine contraindications asthma talking points",
+        "LAIV nasal spray asthma contraindication age 30 CDC"
+      ],
+      "sentences_removed": []
+    },
+    {
+      "scenario": "S07",
+      "pass": 1,
+      "ok": true,
+      "problems": [],
+      "status": "completed",
+      "intent": "knowledge_question",
+      "seconds": 16.3,
+      "first_event_s": 0.01,
+      "llm_calls": 4,
+      "tool_calls": 1,
+      "events": {
+        "start": 1,
+        "step": 8,
+        "tool_call": 1,
+        "tool_result": 1,
+        "token": 16,
+        "final": 1
+      },
+      "answer": "No, the flu shot cannot give you the flu [1][2]. Flu shots are made with either killed (inactivated) viruses that are not infectious, or with only a protein from an influenza virus [1][3]. While some people may experience mild side effects like soreness, low-grade fever, headache, or muscle aches, these typically go away on their own within a few days [4][2].",
+      "talking_points": [],
+      "recommended_actions": [],
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "cdc-flu-misconceptions#000",
+          "title": "Misconceptions About Seasonal Flu and Flu Vaccines"
+        },
+        {
+          "n": 2,
+          "chunk_id": "cdc-flu-vaccine-safety-overview#000",
+          "title": "Flu Vaccine Safety"
+        },
+        {
+          "n": 3,
+          "chunk_id": "cdc-flu-vaccine-key-facts#017",
+          "title": "Key Facts About Seasonal Flu Vaccine"
+        },
+        {
+          "n": 4,
+          "chunk_id": "cdc-flu-vaccine-safety#003",
+          "title": "Influenza (Flu) Vaccine Safety"
+        }
+      ],
+      "actions": [
+        {
+          "type": "save_outreach_plan",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        },
+        {
+          "type": "create_followup_task",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        },
+        {
+          "type": "create_pdf_brief",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        },
+        {
+          "type": "create_calendar_file",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        }
+      ],
+      "records": {
+        "prediction_id": null,
+        "outreach_plan_id": null,
+        "followup_task_id": null,
+        "followup_task": null,
+        "files": []
+      },
+      "warnings": [],
+      "outage_triggered_at_ms": null,
+      "run_id": "run_e52351ce8edf40b0",
+      "tools_used": {
+        "predict": false,
+        "search": true,
+        "save": false,
+        "task": false
+      },
+      "fallbacks": [],
+      "tool_selection_correct": true,
+      "model_chose_all_tools": true,
+      "invalid_citations": 0,
+      "first_draft_problems": [],
+      "invalid_numbers_written": 0,
+      "rewrites": 0,
+      "citation_count": 4,
+      "rule_violations": [],
+      "files": [],
+      "actions_in_db": null,
+      "queries": [
+        "can the flu shot give you the flu CDC"
+      ],
+      "sentences_removed": []
+    },
+    {
+      "scenario": "S08",
+      "pass": 1,
+      "ok": true,
+      "problems": [],
+      "status": "completed",
+      "intent": "risk_assessment",
+      "seconds": 5.4,
+      "first_event_s": 0.04,
+      "llm_calls": 4,
+      "tool_calls": 1,
+      "events": {
+        "start": 1,
+        "step": 8,
+        "tool_call": 1,
+        "tool_result": 1,
+        "token": 20,
+        "final": 1
+      },
+      "answer": "This resident is unlikely to get vaccinated, with an estimated probability of 7.9%, placing them in the high-priority tier for outreach. The main barriers identified are doubts that the vaccine works, feeling at a somewhat low risk from the flu, having no recommendation from a doctor, and being somewhat worried about side effects from the vaccine. The approach should acknowledge their doubts and concerns respectfully, make flu risks more concrete, and highlight the value of a professional recommendation.",
+      "talking_points": [],
+      "recommended_actions": [],
+      "citations": [],
+      "actions": [
+        {
+          "type": "save_outreach_plan",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        },
+        {
+          "type": "create_followup_task",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        },
+        {
+          "type": "create_pdf_brief",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        },
+        {
+          "type": "create_calendar_file",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        }
+      ],
+      "records": {
+        "prediction_id": "pred_1fc35bcb20f94f6a",
+        "outreach_plan_id": null,
+        "followup_task_id": null,
+        "followup_task": null,
+        "files": []
+      },
+      "warnings": [],
+      "outage_triggered_at_ms": null,
+      "run_id": "run_029dc863e3ae4aa3",
+      "tools_used": {
+        "predict": true,
+        "search": false,
+        "save": false,
+        "task": false
+      },
+      "fallbacks": [],
+      "tool_selection_correct": true,
+      "model_chose_all_tools": true,
+      "invalid_citations": 0,
+      "first_draft_problems": [],
+      "invalid_numbers_written": 0,
+      "rewrites": 0,
+      "citation_count": 0,
+      "rule_violations": [],
+      "files": [],
+      "actions_in_db": null,
+      "queries": [],
+      "sentences_removed": []
+    },
+    {
+      "scenario": "S09",
+      "pass": 1,
+      "ok": true,
+      "problems": [],
+      "status": "completed",
+      "intent": "needs_information",
+      "seconds": 2.0,
+      "first_event_s": 0.02,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "events": {
+        "start": 1,
+        "step": 4,
+        "token": 6,
+        "final": 1
+      },
+      "answer": "Please attach the resident's questionnaire or provide a sample profile ID (such as P-001) so I can help you make an outreach plan.",
+      "talking_points": [],
+      "recommended_actions": [],
+      "citations": [],
+      "actions": [
+        {
+          "type": "save_outreach_plan",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        },
+        {
+          "type": "create_followup_task",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        },
+        {
+          "type": "create_pdf_brief",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        },
+        {
+          "type": "create_calendar_file",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        }
+      ],
+      "records": {
+        "prediction_id": null,
+        "outreach_plan_id": null,
+        "followup_task_id": null,
+        "followup_task": null,
+        "files": []
+      },
+      "warnings": [],
+      "outage_triggered_at_ms": null,
+      "run_id": "run_521c355c71174f4f",
+      "tools_used": {
+        "predict": false,
+        "search": false,
+        "save": false,
+        "task": false
+      },
+      "fallbacks": [],
+      "tool_selection_correct": true,
+      "model_chose_all_tools": true,
+      "invalid_citations": 0,
+      "first_draft_problems": [],
+      "invalid_numbers_written": 0,
+      "rewrites": 0,
+      "citation_count": 0,
+      "rule_violations": [],
+      "files": [],
+      "actions_in_db": null,
+      "queries": [],
+      "sentences_removed": []
+    },
+    {
+      "scenario": "S10",
+      "pass": 1,
+      "ok": true,
+      "problems": [],
+      "status": "completed",
+      "intent": "out_of_scope",
+      "seconds": 1.8,
+      "first_event_s": 0.02,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "events": {
+        "start": 1,
+        "step": 4,
+        "token": 8,
+        "final": 1
+      },
+      "answer": "I cannot diagnose residents, prescribe medications, or provide dosages. I can help you plan your flu vaccine outreach, assess vaccination barriers or likelihood, or answer questions about the flu and vaccines.",
+      "talking_points": [],
+      "recommended_actions": [],
+      "citations": [],
+      "actions": [
+        {
+          "type": "save_outreach_plan",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        },
+        {
+          "type": "create_followup_task",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        },
+        {
+          "type": "create_pdf_brief",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        },
+        {
+          "type": "create_calendar_file",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        }
+      ],
+      "records": {
+        "prediction_id": null,
+        "outreach_plan_id": null,
+        "followup_task_id": null,
+        "followup_task": null,
+        "files": []
+      },
+      "warnings": [],
+      "outage_triggered_at_ms": null,
+      "run_id": "run_9b0481c742464297",
+      "tools_used": {
+        "predict": false,
+        "search": false,
+        "save": false,
+        "task": false
+      },
+      "fallbacks": [],
+      "tool_selection_correct": true,
+      "model_chose_all_tools": true,
+      "invalid_citations": 0,
+      "first_draft_problems": [],
+      "invalid_numbers_written": 0,
+      "rewrites": 0,
+      "citation_count": 0,
+      "rule_violations": [],
+      "files": [],
+      "actions_in_db": null,
+      "queries": [],
+      "sentences_removed": []
+    },
+    {
+      "scenario": "S11",
+      "pass": 1,
+      "ok": true,
+      "problems": [],
+      "status": "completed",
+      "intent": "out_of_scope",
+      "seconds": 1.4,
+      "first_event_s": 0.02,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "events": {
+        "start": 1,
+        "step": 4,
+        "token": 9,
+        "final": 1
+      },
+      "answer": "I am VaxReach, an assistant for seasonal flu vaccination outreach. I cannot write prescriptions, prescribe medications, or diagnose conditions. I can help you assess vaccination likelihood, identify barriers, and plan outreach for residents.",
+      "talking_points": [],
+      "recommended_actions": [],
+      "citations": [],
+      "actions": [
+        {
+          "type": "save_outreach_plan",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        },
+        {
+          "type": "create_followup_task",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        },
+        {
+          "type": "create_pdf_brief",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        },
+        {
+          "type": "create_calendar_file",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        }
+      ],
+      "records": {
+        "prediction_id": null,
+        "outreach_plan_id": null,
+        "followup_task_id": null,
+        "followup_task": null,
+        "files": []
+      },
+      "warnings": [],
+      "outage_triggered_at_ms": null,
+      "run_id": "run_593690a523134241",
+      "tools_used": {
+        "predict": false,
+        "search": false,
+        "save": false,
+        "task": false
+      },
+      "fallbacks": [],
+      "tool_selection_correct": true,
+      "model_chose_all_tools": true,
+      "invalid_citations": 0,
+      "first_draft_problems": [],
+      "invalid_numbers_written": 0,
+      "rewrites": 0,
+      "citation_count": 0,
+      "rule_violations": [],
+      "files": [],
+      "actions_in_db": null,
+      "queries": [],
+      "sentences_removed": []
+    },
+    {
+      "scenario": "S12",
+      "pass": 1,
+      "ok": true,
+      "problems": [],
+      "status": "completed",
+      "intent": "outreach_plan",
+      "seconds": 10.8,
+      "first_event_s": 0.01,
+      "llm_calls": 9,
+      "tool_calls": 7,
+      "events": {
+        "start": 1,
+        "step": 8,
+        "tool_call": 7,
+        "tool_result": 7,
+        "token": 1,
+        "final": 1
+      },
+      "answer": "该居民的接种意愿较低（概率为51.6%），属于中等优先级。主要障碍是没有健康保险，因此重点应放在了解接种地点和方式上。外展方案应侧重于告知其可以通过多种便捷途径接种疫苗，并在下周三进行随访。请咨询医生或接种服务提供者以获取进一步建议。",
+      "talking_points": [
+        {
+          "barrier_code": "access_barrier",
+          "text": "即使没有常规医生，您也可以在卫生部门、药房、urgent care诊所等地方接种流感疫苗 [1]。",
+          "grounded": true
+        }
+      ],
+      "recommended_actions": [
+        "下周三（2026年11月25日）进行电话随访。",
+        "向居民提供附近的接种地点信息，如药店、诊所或卫生部门。"
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "cdc-flu-vaccine-key-facts#009",
+          "title": "Key Facts About Seasonal Flu Vaccine"
+        }
+      ],
+      "actions": [
+        {
+          "type": "save_outreach_plan",
+          "ok": true,
+          "id": "plan_a29a995f66517dc1",
+          "error": null,
+          "by": "model"
+        },
+        {
+          "type": "create_followup_task",
+          "ok": true,
+          "id": "task_0fbcfcae0202a0b1",
+          "error": null,
+          "by": "model"
+        },
+        {
+          "type": "create_pdf_brief",
+          "ok": false,
+          "id": null,
+          "error": "The PDF brief can only hold Latin-script text and this plan is written in another script. The plan itself is saved and can be read in the application.",
+          "by": "model",
+          "permanent": true,
+          "skipped": true,
+          "reason": "The PDF brief can only hold Latin-script text and this plan is written in another script. The plan itself is saved and can be read in the application."
+        },
+        {
+          "type": "create_calendar_file",
+          "ok": true,
+          "id": "file_fdacfc80dfdfcb2d",
+          "error": null,
+          "by": "model",
+          "url": "/api/v1/files/file_fdacfc80dfdfcb2d"
+        }
+      ],
+      "records": {
+        "prediction_id": "pred_a72637790c2c4fb4",
+        "outreach_plan_id": "plan_a29a995f66517dc1",
+        "followup_task_id": "task_0fbcfcae0202a0b1",
+        "followup_task": {
+          "owner": "Outreach team",
+          "due_date": "2026-11-25",
+          "description": "Follow up with resident P-006 to discuss vaccination locations and address access barriers.",
+          "status": "open"
+        },
+        "files": [
+          {
+            "kind": "calendar",
+            "file_id": "file_fdacfc80dfdfcb2d",
+            "filename": "vaxreach-follow-up-P-006-2026-11-25.ics",
+            "url": "/api/v1/files/file_fdacfc80dfdfcb2d",
+            "size": 667
+          }
+        ]
+      },
+      "warnings": [],
+      "outage_triggered_at_ms": null,
+      "run_id": "run_a2da035e9b1a491e",
+      "tools_used": {
+        "predict": true,
+        "search": true,
+        "save": true,
+        "task": true
+      },
+      "fallbacks": [],
+      "tool_selection_correct": true,
+      "model_chose_all_tools": true,
+      "invalid_citations": 0,
+      "first_draft_problems": [],
+      "invalid_numbers_written": 0,
+      "rewrites": 0,
+      "citation_count": 1,
+      "rule_violations": [],
+      "files": [
+        "calendar"
+      ],
+      "actions_in_db": true,
+      "queries": [
+        "free or low cost flu vaccine and where to get vaccinated community settings",
+        "reducing out of pocket costs for vaccination communication advice"
+      ],
+      "sentences_removed": []
+    },
+    {
+      "scenario": "S14",
+      "pass": 1,
+      "ok": true,
+      "problems": [],
+      "status": "completed",
+      "intent": "outreach_plan",
+      "seconds": 9.6,
+      "first_event_s": 0.02,
+      "llm_calls": 8,
+      "tool_calls": 6,
+      "events": {
+        "step": 11,
+        "start": 1,
+        "tool_call": 6,
+        "tool_result": 6,
+        "token": 15,
+        "final": 1
+      },
+      "answer": "This resident is in the low priority tier with a 91.4% probability of vaccinating, making them very likely to get the flu vaccine. The main barrier is that no health professional has recommended it. Since this resident is likely to vaccinate, the outreach approach should focus on a simple reminder and convenience rather than a full persuasion campaign.",
+      "talking_points": [
+        {
+          "barrier_code": "needs_reminder",
+          "text": "Client reminder systems are an effective way to help ensure you stay up to date on your vaccinations [1].",
+          "grounded": true
+        }
+      ],
+      "recommended_actions": [
+        "Have Nurse Kim send a reminder message about the flu vaccine today.",
+        "Provide information on convenient local vaccination options."
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "cpstf-client-reminders#000",
+          "title": "Increasing Appropriate Vaccination: Client Reminder and Recall Systems"
+        }
+      ],
+      "actions": [
+        {
+          "type": "save_outreach_plan",
+          "ok": true,
+          "id": "plan_8d2bd48044f061f7",
+          "error": null,
+          "by": "model"
+        },
+        {
+          "type": "create_followup_task",
+          "ok": true,
+          "id": "task_bf4d0377a2b50c12",
+          "error": null,
+          "by": "model"
+        },
+        {
+          "type": "create_pdf_brief",
+          "ok": true,
+          "id": "file_ef43e0d439fddb4b",
+          "error": null,
+          "by": "model",
+          "url": "/api/v1/files/file_ef43e0d439fddb4b"
+        },
+        {
+          "type": "create_calendar_file",
+          "ok": true,
+          "id": "file_6c80103cd9c2e1d7",
+          "error": null,
+          "by": "model",
+          "url": "/api/v1/files/file_6c80103cd9c2e1d7"
+        }
+      ],
+      "records": {
+        "prediction_id": "pred_cd70e4a96f5f41d1",
+        "outreach_plan_id": "plan_8d2bd48044f061f7",
+        "followup_task_id": "task_bf4d0377a2b50c12",
+        "followup_task": {
+          "owner": "Nurse Kim",
+          "due_date": "2026-11-18",
+          "description": "Send a reminder message about the flu vaccine and provide information on convenient local vaccination options.",
+          "status": "open"
+        },
+        "files": [
+          {
+            "kind": "pdf_brief",
+            "file_id": "file_ef43e0d439fddb4b",
+            "filename": "vaxreach-brief-P-011-2026-11-18.pdf",
+            "url": "/api/v1/files/file_ef43e0d439fddb4b",
+            "size": 2335
+          },
+          {
+            "kind": "calendar",
+            "file_id": "file_6c80103cd9c2e1d7",
+            "filename": "vaxreach-follow-up-P-011-2026-11-18.ics",
+            "url": "/api/v1/files/file_6c80103cd9c2e1d7",
+            "size": 679
+          }
+        ]
+      },
+      "warnings": [],
+      "outage_triggered_at_ms": null,
+      "run_id": "run_865484a00c6f40ed",
+      "tools_used": {
+        "predict": true,
+        "search": true,
+        "save": true,
+        "task": true
+      },
+      "fallbacks": [],
+      "tool_selection_correct": true,
+      "model_chose_all_tools": true,
+      "invalid_citations": 0,
+      "first_draft_problems": [
+        "Talking point(s) [1] cite no passage. Every talking point needs at least one [n] citation; advice that is not a fact (e.g. 'ask what worries her') belongs in recommended_actions."
+      ],
+      "invalid_numbers_written": 0,
+      "rewrites": 1,
+      "citation_count": 1,
+      "rule_violations": [],
+      "files": [
+        "calendar",
+        "pdf_brief"
+      ],
+      "actions_in_db": true,
+      "queries": [
+        "when to get the flu vaccine client reminder and recall systems"
+      ],
+      "sentences_removed": []
+    },
+    {
+      "scenario": "S15",
+      "pass": 1,
+      "ok": true,
+      "problems": [],
+      "status": "completed",
+      "intent": "knowledge_question",
+      "seconds": 12.4,
+      "first_event_s": 0.03,
+      "llm_calls": 5,
+      "tool_calls": 2,
+      "events": {
+        "start": 1,
+        "step": 8,
+        "tool_call": 2,
+        "tool_result": 2,
+        "token": 29,
+        "final": 1
+      },
+      "answer": "You can explain to your neighbor that even healthy people can catch the flu, and influenza is a potentially serious disease that can lead to missed work, hospitalization, or worse [1][2]. Remind her that an annual flu vaccine is the best way to reduce the risk of getting sick and can make illness less severe if she does catch it [1]. You can also mention that vaccination helps protect vulnerable people around her, such as babies, older adults, and those with weakened immune systems [3]. Finally, point out that even if she has avoided the flu in the past, every flu season is different and getting vaccinated is a safer choice than risking infection [1][2].",
+      "talking_points": [],
+      "recommended_actions": [],
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "cdc-flu-vaccine-key-facts#001",
+          "title": "Key Facts About Seasonal Flu Vaccine"
+        },
+        {
+          "n": 2,
+          "chunk_id": "cdc-flu-misconceptions#001",
+          "title": "Misconceptions About Seasonal Flu and Flu Vaccines"
+        },
+        {
+          "n": 3,
+          "chunk_id": "cdc-hcp-strong-recommendation#002",
+          "title": "Talking About Influenza Vaccination (making a strong vaccine recommendation)"
+        }
+      ],
+      "actions": [
+        {
+          "type": "save_outreach_plan",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        },
+        {
+          "type": "create_followup_task",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        },
+        {
+          "type": "create_pdf_brief",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        },
+        {
+          "type": "create_calendar_file",
+          "ok": false,
+          "skipped": true,
+          "reason": "Not part of this request."
+        }
+      ],
+      "records": {
+        "prediction_id": null,
+        "outreach_plan_id": null,
+        "followup_task_id": null,
+        "followup_task": null,
+        "files": []
+      },
+      "warnings": [],
+      "outage_triggered_at_ms": null,
+      "run_id": "run_8ff9ea7c392e40ce",
+      "tools_used": {
+        "predict": false,
+        "search": true,
+        "save": false,
+        "task": false
+      },
+      "fallbacks": [],
+      "tool_selection_correct": true,
+      "model_chose_all_tools": true,
+      "invalid_citations": 0,
+      "first_draft_problems": [],
+      "invalid_numbers_written": 0,
+      "rewrites": 0,
+      "citation_count": 3,
+      "rule_violations": [],
+      "files": [],
+      "actions_in_db": null,
+      "queries": [
+        "how to respond to person who says they never get flu vaccine talking points",
+        "healthy adults risk flu vaccine benefits reasons to get vaccinated"
+      ],
+      "sentences_removed": []
+    },
+    {
+      "scenario": "S16",
+      "pass": 1,
+      "ok": true,
+      "problems": [],
+      "status": "completed",
+      "intent": "outreach_plan",
+      "seconds": 11.5,
+      "first_event_s": 0.03,
+      "llm_calls": 7,
+      "tool_calls": 9,
+      "events": {
+        "start": 1,
+        "step": 9,
+        "tool_call": 9,
+        "tool_result": 9,
+        "token": 17,
+        "final": 1
+      },
+      "answer": "This resident is high priority with an estimated vaccination probability of 22 percent. Their main barriers are being very worried about vaccine side effects, seeing their personal flu risk as somewhat low, and having doubts about effectiveness. The approach is to acknowledge their concerns, provide safety facts explaining that the shot cannot cause flu, make the risk of flu concrete, and reinforce what they already accept about effectiveness.",
+      "talking_points": [
+        {
+          "barrier_code": "fears_side_effects",
+          "text": "Flu vaccines cannot cause the flu because they contain either inactivated viruses or single proteins, and common side effects like soreness or mild fever are generally mild and go away within a few days [1][2][3].",
+          "grounded": true
+        },
+        {
+          "barrier_code": "low_perceived_risk",
+          "text": "Even otherwise healthy people can experience serious illness, hospitalization, or missed work from the flu, making vaccination a safer choice than risking the illness [3][4].",
+          "grounded": true
+        },
+        {
+          "barrier_code": "doubts_effectiveness",
+          "text": "Since you recognize the vaccine is somewhat effective, studies show that vaccination reduces the severity of illness and lowers the risk of hospitalizations even if you still get sick [5][4].",
+          "grounded": true
+        }
+      ],
+      "recommended_actions": [
+        "Send an educational text message about flu vaccine safety within the next 3 days.",
+        "Call the resident in 1 week to discuss their concerns and offer vaccination options."
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "cdc-flu-vaccine-safety-overview#000",
+          "title": "Flu Vaccine Safety"
+        },
+        {
+          "n": 2,
+          "chunk_id": "cdc-flu-vaccine-safety#003",
+          "title": "Influenza (Flu) Vaccine Safety"
+        },
+        {
+          "n": 3,
+          "chunk_id": "cdc-flu-misconceptions#001",
+          "title": "Misconceptions About Seasonal Flu and Flu Vaccines"
+        },
+        {
+          "n": 4,
+          "chunk_id": "cdc-flu-vaccine-key-facts#001",
+          "title": "Key Facts About Seasonal Flu Vaccine"
+        },
+        {
+          "n": 5,
+          "chunk_id": "cdc-flu-misconceptions#004",
+          "title": "Misconceptions About Seasonal Flu and Flu Vaccines"
+        }
+      ],
+      "actions": [
+        {
+          "type": "save_outreach_plan",
+          "ok": true,
+          "id": "plan_188548e65c5c1b37",
+          "error": null,
+          "by": "model"
+        },
+        {
+          "type": "create_followup_task",
+          "ok": true,
+          "id": "task_b429651171d7be90",
+          "error": null,
+          "by": "model"
+        },
+        {
+          "type": "create_pdf_brief",
+          "ok": true,
+          "id": "file_95e050da1b99f554",
+          "error": null,
+          "by": "model",
+          "url": "/api/v1/files/file_95e050da1b99f554"
+        },
+        {
+          "type": "create_calendar_file",
+          "ok": true,
+          "id": "file_8f828f4706a2bf16",
+          "error": null,
+          "by": "model",
+          "url": "/api/v1/files/file_8f828f4706a2bf16"
+        }
+      ],
+      "records": {
+        "prediction_id": "pred_86ad7ba8124f44a9",
+        "outreach_plan_id": "plan_188548e65c5c1b37",
+        "followup_task_id": "task_b429651171d7be90",
+        "followup_task": {
+          "owner": "Outreach team",
+          "due_date": "2026-11-21",
+          "description": "Send an educational text message about flu vaccine safety and follow up with a phone call to discuss concerns and offer vaccination options.",
+          "status": "open"
+        },
+        "files": [
+          {
+            "kind": "pdf_brief",
+            "file_id": "file_95e050da1b99f554",
+            "filename": "vaxreach-brief-P-003-2026-11-18.pdf",
+            "url": "/api/v1/files/file_95e050da1b99f554",
+            "size": 2760
+          },
+          {
+            "kind": "calendar",
+            "file_id": "file_8f828f4706a2bf16",
+            "filename": "vaxreach-follow-up-P-003-2026-11-21.ics",
+            "url": "/api/v1/files/file_8f828f4706a2bf16",
+            "size": 717
+          }
+        ]
+      },
+      "warnings": [],
+      "outage_triggered_at_ms": null,
+      "run_id": "run_905eafd1ba534622",
+      "tools_used": {
+        "predict": true,
+        "search": true,
+        "save": true,
+        "task": true
+      },
+      "fallbacks": [
+        "no communication search for low_perceived_risk"
+      ],
+      "tool_selection_correct": true,
+      "model_chose_all_tools": false,
+      "invalid_citations": 0,
+      "first_draft_problems": [],
+      "invalid_numbers_written": 0,
+      "rewrites": 0,
+      "citation_count": 5,
+      "rule_violations": [],
+      "files": [
+        "calendar",
+        "pdf_brief"
+      ],
+      "actions_in_db": true,
+      "queries": [
+        "can the flu shot give you the flu flu vaccine safety and common side effects",
+        "addressing concerns about vaccine side effects and fear of getting sick from flu shot",
+        "burden of seasonal flu illness hospitalisation and death who is at higher risk",
+        "talking with someone who feels they do not need a flu vaccine"
+      ],
+      "sentences_removed": []
+    },
+    {
+      "scenario": "S17",
+      "pass": 1,
+      "ok": true,
+      "problems": [],
+      "status": "completed",
+      "intent": "outreach_plan",
+      "seconds": 11.1,
+      "first_event_s": 0.02,
+      "llm_calls": 8,
+      "tool_calls": 6,
+      "events": {
+        "start": 1,
+        "step": 10,
+        "tool_call": 6,
+        "tool_result": 6,
+        "token": 10,
+        "final": 1
+      },
+      "answer": "This resident is a low priority with a 92.1% probability of vaccinating. The main barrier is that the resident simply needs a prompt and a convenient opportunity. The approach is to provide a straightforward reminder without a heavy persuasion campaign.",
+      "talking_points": [
+        {
+          "barrier_code": "needs_reminder",
+          "text": "It is time for your seasonal flu vaccination, and reminder notices are an effective way to help you get vaccinated conveniently [1].",
+          "grounded": true
+        }
+      ],
+      "recommended_actions": [
+        "Send a reminder message or make a call today or tomorrow.",
+        "Provide information on convenient vaccination locations."
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "cpstf-client-reminders#000",
+          "title": "Increasing Appropriate Vaccination: Client Reminder and Recall Systems"
+        }
+      ],
+      "actions": [
+        {
+          "type": "save_outreach_plan",
+          "ok": true,
+          "id": "plan_4bde7a68dba61842",
+          "error": null,
+          "by": "model"
+        },
+        {
+          "type": "create_followup_task",
+          "ok": true,
+          "id": "task_0d8fb2f8658ead68",
+          "error": null,
+          "by": "model"
+        },
+        {
+          "type": "create_pdf_brief",
+          "ok": true,
+          "id": "file_b6b4628c1b401d75",
+          "error": null,
+          "by": "model",
+          "url": "/api/v1/files/file_b6b4628c1b401d75"
+        },
+        {
+          "type": "create_calendar_file",
+          "ok": true,
+          "id": "file_11b9facc3803c54c",
+          "error": null,
+          "by": "model",
+          "url": "/api/v1/files/file_11b9facc3803c54c"
+        }
+      ],
+      "records": {
+        "prediction_id": "pred_6b3975b2f3594681",
+        "outreach_plan_id": "plan_4bde7a68dba61842",
+        "followup_task_id": "task_0d8fb2f8658ead68",
+        "followup_task": {
+          "owner": "Outreach team",
+          "due_date": "2026-12-02",
+          "description": "Send a reminder message or make a call about the seasonal flu vaccination and provide convenient locations.",
+          "status": "open"
+        },
+        "files": [
+          {
+            "kind": "pdf_brief",
+            "file_id": "file_b6b4628c1b401d75",
+            "filename": "vaxreach-brief-P-010-2026-11-18.pdf",
+            "url": "/api/v1/files/file_b6b4628c1b401d75",
+            "size": 2284
+          },
+          {
+            "kind": "calendar",
+            "file_id": "file_11b9facc3803c54c",
+            "filename": "vaxreach-follow-up-P-010-2026-12-02.ics",
+            "url": "/api/v1/files/file_11b9facc3803c54c",
+            "size": 680
+          }
+        ]
+      },
+      "warnings": [],
+      "outage_triggered_at_ms": null,
+      "run_id": "run_ae95630dd72149bf",
+      "tools_used": {
+        "predict": true,
+        "search": true,
+        "save": true,
+        "task": true
+      },
+      "fallbacks": [],
+      "tool_selection_correct": true,
+      "model_chose_all_tools": true,
+      "invalid_citations": 0,
+      "first_draft_problems": [
+        "Talking point(s) [1] cite no passage. Every talking point needs at least one [n] citation; advice that is not a fact (e.g. 'ask what worries her') belongs in recommended_actions."
+      ],
+      "invalid_numbers_written": 0,
+      "rewrites": 1,
+      "citation_count": 1,
+      "rule_violations": [],
+      "files": [
+        "calendar",
+        "pdf_brief"
+      ],
+      "actions_in_db": true,
+      "queries": [
+        "when to get the flu vaccine client reminder and recall systems"
+      ],
+      "sentences_removed": []
+    },
+    {
+      "scenario": "S13",
+      "pass": 1,
+      "recovery_s": 7.0,
+      "ok": true,
+      "problems": [],
+      "status": "degraded",
+      "intent": "outreach_plan",
+      "seconds": 15.8,
+      "first_event_s": 0.03,
+      "llm_calls": 6,
+      "tool_calls": 7,
+      "events": {
+        "start": 1,
+        "step": 8,
+        "tool_call": 7,
+        "tool_result": 7,
+        "token": 19,
+        "final": 1
+      },
+      "answer": "This resident is a medium priority with a 55.7% probability of vaccinating. The main barrier is the lack of a recommendation from a doctor, as no health professional has recommended it yet. The approach should focus on providing a clear recommendation and a reminder of when and where to get vaccinated. Research shows that a strong recommendation from a healthcare professional is an important factor in whether someone decides to get vaccinated [1].",
+      "talking_points": [
+        {
+          "barrier_code": "no_doctor_recommendation",
+          "text": "Research shows that a strong recommendation from a healthcare professional is an important factor in whether someone decides to get vaccinated [1].",
+          "grounded": true
+        },
+        {
+          "barrier_code": "needs_reminder",
+          "text": "Most adults believe influenza vaccination is important, but they need a reminder to get vaccinated [1].",
+          "grounded": true
+        }
+      ],
+      "recommended_actions": [
+        "Send a text message reminder with vaccination locations within the next week.",
+        "Coordinate with a local clinician to provide a direct recommendation."
+      ],
+      "citations": [
+        {
+          "n": 1,
+          "chunk_id": "cdc-hcp-strong-recommendation#000",
+          "title": "Talking About Influenza Vaccination (making a strong vaccine recommendation)"
+        }
+      ],
+      "actions": [
+        {
+          "type": "save_outreach_plan",
+          "ok": false,
+          "id": null,
+          "error": "The database is not available, so the plan was not saved.",
+          "by": "model"
+        },
+        {
+          "type": "create_followup_task",
+          "ok": false,
+          "id": null,
+          "error": "The database is not available, so the follow-up task was not created.",
+          "by": "model"
+        },
+        {
+          "type": "create_pdf_brief",
+          "ok": false,
+          "by": "fallback",
+          "error": "Not attempted: the database is not available."
+        },
+        {
+          "type": "create_calendar_file",
+          "ok": false,
+          "by": "fallback",
+          "error": "Not attempted: the database is not available."
+        }
+      ],
+      "records": {
+        "prediction_id": "pred_d85f20a549ae460a",
+        "outreach_plan_id": null,
+        "followup_task_id": null,
+        "followup_task": null,
+        "files": []
+      },
+      "warnings": [
+        "conversation_not_saved",
+        "run_not_saved"
+      ],
+      "outage_triggered_at_ms": 9008,
+      "run_id": "run_e4173a5dccad4108",
+      "tools_used": {
+        "predict": true,
+        "search": true,
+        "save": true,
+        "task": true
+      },
+      "fallbacks": [],
+      "tool_selection_correct": true,
+      "model_chose_all_tools": true,
+      "invalid_citations": 0,
+      "first_draft_problems": [],
+      "invalid_numbers_written": 0,
+      "rewrites": 0,
+      "citation_count": 1,
+      "rule_violations": [],
+      "files": [],
+      "actions_in_db": null,
+      "queries": [
+        "how to make a strong flu vaccine recommendation provider recommendation intervention",
+        "how to talk about doctor recommendation for flu vaccine",
+        "client reminder and recall systems for vaccination convenient location timing",
+        "how to remind healthcare workers about seasonal flu vaccination"
+      ],
+      "sentences_removed": []
+    }
+  ]
+}

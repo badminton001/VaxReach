@@ -1,0 +1,9 @@
+# Keep LF line endings in the repository and in every checkout (Docker builds need LF).
+* text=auto eol=lf
+
+# Raw data and downloaded source documents are stored byte-for-byte so that the recorded
+# SHA-256 hashes stay valid on every platform (no line-ending conversion).
+data/raw/** -text
+kb/sources/** -text
+*.pdf binary
+*.otf binary

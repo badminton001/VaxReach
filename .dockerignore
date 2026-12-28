@@ -1,0 +1,48 @@
+# Secrets and local environment files (never enter an image)
+.env
+.env.*
+
+# Version control, editors and local caches
+.git
+.gitignore
+.gitattributes
+.github
+.venv
+venv
+__pycache__
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.ipynb_checkpoints
+.vscode
+.idea
+*.log
+
+# Front end (built with frontend/Dockerfile)
+frontend
+
+# Raw datasets, notebooks, evaluations, reports, docs, scripts and templates
+data
+notebooks
+evals
+outputs
+report
+scripts
+docs
+README.md
+NOTICE.md
+LICENSE
+docker-compose*.yml
+
+# Raw knowledge-base source files (runtime uses only kb/build/ and kb/manifest.json)
+kb/sources
+kb/fetch_sources.py
+kb/build_kb.py
+kb/README.md
+
+# Tests and model card (not needed at runtime)
+backend/tests
+ml/tests
+ml/artifacts/MODEL_CARD.md

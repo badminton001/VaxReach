@@ -1,0 +1,16 @@
+# Dependencies and build artifacts
+node_modules
+.next
+out
+*.tsbuildinfo
+
+# Local secrets and logs
+.env
+.env.*
+*.log
+
+# Tests and developer notes
+e2e
+test-results
+playwright-report
+README.md

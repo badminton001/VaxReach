@@ -1,0 +1,66 @@
+# VaxReach application stack (pulls pinned images from Docker Hub).
+# Copy .env.example to .env, fill in the API keys for your chosen providers, and run:
+#   docker compose up -d
+# Open http://localhost:3000 (web UI) or http://localhost:8000/docs (interactive API docs).
+
+name: vaxreach
+
+services:
+  mongodb:
+    image: mongodb/mongodb-atlas-local:9.0.4
+    hostname: mongodb
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+      # mongot stores the vector and full-text search indexes; keep this volume so
+      # search indexes persist across container restarts.
+      - mongodb_mongot:/data/mongot
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/runner", "healthcheck"]
+      interval: 10s
+      timeout: 10s
+      start_period: 25s
+      retries: 12
+    restart: unless-stopped
+
+  backend:
+    image: badminton001/vaxreach-backend:1.0.0
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Always connect to the Compose mongodb service rather than reading MONGODB_URI from .env.
+      MONGODB_URI: mongodb://mongodb:27017/?directConnection=true
+      MONGODB_DB: ${MONGODB_DB:-vaxreach}
+      # Call the prediction route over HTTP inside the Compose network.
+      PREDICTION_API_URL: http://backend:8000
+      AGENT_TIMEOUT_S: ${AGENT_TIMEOUT_S:-150}
+      AGENT_MAX_CONCURRENCY: ${AGENT_MAX_CONCURRENCY:-4}
+      QA_MAX_CONCURRENCY: ${QA_MAX_CONCURRENCY:-8}
+      SEARCH_MAX_CONCURRENCY: ${SEARCH_MAX_CONCURRENCY:-16}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+    ports:
+      # Bound to loopback for direct API and /docs inspection; the front end talks to
+      # http://backend:8000 internally and does not need this host port.
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    image: badminton001/vaxreach-frontend:1.0.0
+    environment:
+      BACKEND_URL: http://backend:8000
+      AGENT_TIMEOUT_S: ${AGENT_TIMEOUT_S:-150}
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:
+  mongodb_config:
+  mongodb_mongot:

@@ -1,0 +1,61 @@
+[project]
+name = "vaxreach"
+version = "1.0.0"
+description = "VaxReach: An Agentic Flu Vaccination Outreach Advisor"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "pydantic-settings",
+    "python-dotenv",
+    "httpx",
+    "pymongo",
+    "langgraph",
+    "langchain-core",
+    "langchain-openai",
+    "haystack-ai",
+    "mongodb-atlas-haystack",
+    "numpy>=2.4.6",
+    "pandas>=3.1.1",
+    "scikit-learn>=1.9.1",
+    "joblib>=1.6.0",
+    "scipy>=1.17.1",
+    "lightgbm>=4.7.0",
+    "pypdf>=7.1.0",
+    "beautifulsoup4>=4.15.0",
+    "fpdf2>=2.9.0",
+]
+
+[dependency-groups]
+analysis = [
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.6.6",
+    "matplotlib>=3.11.2",
+    "mlxtend>=0.25.0",
+    "nbconvert>=7.17.2",
+    "nbformat>=5.11.1",
+    "seaborn>=0.13.2",
+    "shap>=0.51.0",
+]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "ruff",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["kb/sources", "frontend", "notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests", "ml/tests"]
+pythonpath = ["backend", "."]
+asyncio_mode = "auto"

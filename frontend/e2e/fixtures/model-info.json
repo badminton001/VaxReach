@@ -1,0 +1,922 @@
+{
+  "model_version": "seasonal-lgbm-1.1.0",
+  "trained_at": "2026-11-19",
+  "algorithm": "LightGBM gradient-boosted trees (LGBMClassifier)",
+  "target": "seasonal_vaccine",
+  "positive_class": "received the seasonal flu vaccine",
+  "training_data": {
+    "source": "data/processed/train.csv",
+    "rows": 21365,
+    "positive_rate": 0.4656,
+    "sha256": "979bd89f6c4399a22d04a17726f0e404510fe0fd21827e4aa0d224f72e99a8a7"
+  },
+  "metrics": {
+    "cv": {
+      "roc_auc": 0.8535,
+      "roc_auc_sd": 0.0032,
+      "pr_auc": 0.8323,
+      "brier": 0.155,
+      "ece": 0.0168,
+      "at_threshold": {
+        "threshold": 0.6,
+        "accuracy": 0.7757,
+        "precision": 0.7993,
+        "recall": 0.6921,
+        "f1": 0.7418,
+        "specificity": 0.8486,
+        "tn": 9688,
+        "fp": 1729,
+        "fn": 3063,
+        "tp": 6885,
+        "flagged_share": 0.5968,
+        "precision_unvaccinated": 0.7598,
+        "recall_unvaccinated": 0.8486,
+        "false_flag_rate": 0.3079
+      },
+      "tiers": {
+        "high_priority": {
+          "n": 8183,
+          "share": 0.383,
+          "observed_vaccination_rate": 0.141,
+          "mean_predicted": 0.1457
+        },
+        "medium_priority": {
+          "n": 4568,
+          "share": 0.2138,
+          "observed_vaccination_rate": 0.4179,
+          "mean_predicted": 0.4452
+        },
+        "low_priority": {
+          "n": 8614,
+          "share": 0.4032,
+          "observed_vaccination_rate": 0.7993,
+          "mean_predicted": 0.8196
+        }
+      }
+    },
+    "test": {
+      "roc_auc": 0.8579,
+      "pr_auc": 0.8393,
+      "brier": 0.1525,
+      "ece": 0.0153,
+      "at_threshold": {
+        "threshold": 0.6,
+        "accuracy": 0.7767,
+        "precision": 0.8066,
+        "recall": 0.6844,
+        "f1": 0.7405,
+        "specificity": 0.8571,
+        "tn": 2447,
+        "fp": 408,
+        "fn": 785,
+        "tp": 1702,
+        "flagged_share": 0.605,
+        "precision_unvaccinated": 0.7571,
+        "recall_unvaccinated": 0.8571,
+        "false_flag_rate": 0.3156
+      },
+      "tiers": {
+        "high_priority": {
+          "n": 2098,
+          "share": 0.3927,
+          "observed_vaccination_rate": 0.1363,
+          "mean_predicted": 0.1495
+        },
+        "medium_priority": {
+          "n": 1134,
+          "share": 0.2123,
+          "observed_vaccination_rate": 0.44,
+          "mean_predicted": 0.4414
+        },
+        "low_priority": {
+          "n": 2110,
+          "share": 0.395,
+          "observed_vaccination_rate": 0.8066,
+          "mean_predicted": 0.8213
+        }
+      }
+    }
+  },
+  "decision": {
+    "threshold": 0.6,
+    "tiers": {
+      "high_below": 0.3,
+      "low_from": 0.6
+    },
+    "labels": {
+      "below_threshold": "unlikely_to_vaccinate",
+      "at_or_above": "likely_to_vaccinate"
+    },
+    "cost_ratio_missed_vs_unneeded_contact": 1.5
+  },
+  "explanations": {
+    "method": "exact TreeSHAP (LightGBM pred_contrib), summed per questionnaire question",
+    "unit": "log-odds; positive raises the probability of vaccinating",
+    "blank_flags": "a question's missingness flag counts with that question, so a blank question shows its net effect; only the count of blank answers is the 'unanswered_questions' group"
+  },
+  "input_rules": {
+    "n_questions": 26,
+    "all_fields_optional": true,
+    "requires_one_of": [
+      "opinion_seas_vacc_effective",
+      "opinion_seas_risk",
+      "opinion_seas_sick_from_vacc",
+      "doctor_recc_seasonal",
+      "health_insurance"
+    ],
+    "low_completeness_below": 22,
+    "key_questions": [
+      "doctor_recc_seasonal",
+      "health_insurance"
+    ],
+    "persona_min_opinion_answers": 2
+  },
+  "features": [
+    {
+      "name": "opinion_seas_vacc_effective",
+      "question": "Opinion: how effective is the seasonal flu vaccine",
+      "key_question": false,
+      "type": "ordinal",
+      "values": [
+        {
+          "value": 1,
+          "label": "Not at all effective"
+        },
+        {
+          "value": 2,
+          "label": "Not very effective"
+        },
+        {
+          "value": 3,
+          "label": "Don't know"
+        },
+        {
+          "value": 4,
+          "label": "Somewhat effective"
+        },
+        {
+          "value": 5,
+          "label": "Very effective"
+        }
+      ],
+      "rank": 1,
+      "importance": 0.4953,
+      "explanation_group": "opinion_seas_vacc_effective",
+      "actionable": true,
+      "barrier_code": "doubts_effectiveness"
+    },
+    {
+      "name": "opinion_seas_risk",
+      "question": "Opinion: risk of getting sick with seasonal flu without the vaccine",
+      "key_question": false,
+      "type": "ordinal",
+      "values": [
+        {
+          "value": 1,
+          "label": "Very low"
+        },
+        {
+          "value": 2,
+          "label": "Somewhat low"
+        },
+        {
+          "value": 3,
+          "label": "Don't know"
+        },
+        {
+          "value": 4,
+          "label": "Somewhat high"
+        },
+        {
+          "value": 5,
+          "label": "Very high"
+        }
+      ],
+      "rank": 2,
+      "importance": 0.4759,
+      "explanation_group": "opinion_seas_risk",
+      "actionable": true,
+      "barrier_code": "low_perceived_risk"
+    },
+    {
+      "name": "age_group",
+      "question": "Age group",
+      "key_question": false,
+      "type": "ordinal_category",
+      "values": [
+        {
+          "value": "18 - 34 Years",
+          "label": "18 - 34 Years"
+        },
+        {
+          "value": "35 - 44 Years",
+          "label": "35 - 44 Years"
+        },
+        {
+          "value": "45 - 54 Years",
+          "label": "45 - 54 Years"
+        },
+        {
+          "value": "55 - 64 Years",
+          "label": "55 - 64 Years"
+        },
+        {
+          "value": "65+ Years",
+          "label": "65+ Years"
+        }
+      ],
+      "rank": 3,
+      "importance": 0.4026,
+      "explanation_group": "age_group",
+      "actionable": false,
+      "barrier_code": null
+    },
+    {
+      "name": "doctor_recc_seasonal",
+      "question": "A doctor recommended the seasonal flu vaccine",
+      "key_question": true,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "rank": 4,
+      "importance": 0.3656,
+      "explanation_group": "doctor_recc_seasonal",
+      "actionable": true,
+      "barrier_code": "no_doctor_recommendation"
+    },
+    {
+      "name": "health_worker",
+      "question": "Is a healthcare worker",
+      "key_question": false,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "rank": 5,
+      "importance": 0.1614,
+      "explanation_group": "health_worker",
+      "actionable": false,
+      "barrier_code": null
+    },
+    {
+      "name": "opinion_seas_sick_from_vacc",
+      "question": "Worry about getting sick from the seasonal flu vaccine",
+      "key_question": false,
+      "type": "ordinal",
+      "values": [
+        {
+          "value": 1,
+          "label": "Not at all worried"
+        },
+        {
+          "value": 2,
+          "label": "Not very worried"
+        },
+        {
+          "value": 3,
+          "label": "Don't know"
+        },
+        {
+          "value": 4,
+          "label": "Somewhat worried"
+        },
+        {
+          "value": 5,
+          "label": "Very worried"
+        }
+      ],
+      "rank": 6,
+      "importance": 0.1384,
+      "explanation_group": "opinion_seas_sick_from_vacc",
+      "actionable": true,
+      "barrier_code": "fears_side_effects"
+    },
+    {
+      "name": "health_insurance",
+      "question": "Has health insurance",
+      "key_question": true,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "rank": 7,
+      "importance": 0.136,
+      "explanation_group": "health_insurance",
+      "actionable": true,
+      "barrier_code": "access_barrier"
+    },
+    {
+      "name": "education",
+      "question": "Education level",
+      "key_question": false,
+      "type": "ordinal_category",
+      "values": [
+        {
+          "value": "< 12 Years",
+          "label": "< 12 Years"
+        },
+        {
+          "value": "12 Years",
+          "label": "12 Years"
+        },
+        {
+          "value": "Some College",
+          "label": "Some College"
+        },
+        {
+          "value": "College Graduate",
+          "label": "College Graduate"
+        }
+      ],
+      "rank": 8,
+      "importance": 0.1173,
+      "explanation_group": "education",
+      "actionable": false,
+      "barrier_code": null
+    },
+    {
+      "name": "behavioral_antiviral_meds",
+      "question": "Has taken antiviral medications",
+      "key_question": false,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "rank": 9,
+      "importance": 0.1099,
+      "explanation_group": "protective_behaviors",
+      "actionable": false,
+      "barrier_code": null
+    },
+    {
+      "name": "behavioral_avoidance",
+      "question": "Has avoided close contact with people with flu-like symptoms",
+      "key_question": false,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "rank": 10,
+      "importance": 0.1099,
+      "explanation_group": "protective_behaviors",
+      "actionable": false,
+      "barrier_code": null
+    },
+    {
+      "name": "behavioral_face_mask",
+      "question": "Has bought a face mask",
+      "key_question": false,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "rank": 11,
+      "importance": 0.1099,
+      "explanation_group": "protective_behaviors",
+      "actionable": false,
+      "barrier_code": null
+    },
+    {
+      "name": "behavioral_wash_hands",
+      "question": "Frequently washes hands or uses hand sanitizer",
+      "key_question": false,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "rank": 12,
+      "importance": 0.1099,
+      "explanation_group": "protective_behaviors",
+      "actionable": false,
+      "barrier_code": null
+    },
+    {
+      "name": "behavioral_large_gatherings",
+      "question": "Has reduced time at large gatherings",
+      "key_question": false,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "rank": 13,
+      "importance": 0.1099,
+      "explanation_group": "protective_behaviors",
+      "actionable": false,
+      "barrier_code": null
+    },
+    {
+      "name": "behavioral_outside_home",
+      "question": "Has reduced contact with people outside the household",
+      "key_question": false,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "rank": 14,
+      "importance": 0.1099,
+      "explanation_group": "protective_behaviors",
+      "actionable": false,
+      "barrier_code": null
+    },
+    {
+      "name": "behavioral_touch_face",
+      "question": "Avoids touching eyes, nose or mouth",
+      "key_question": false,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "rank": 15,
+      "importance": 0.1099,
+      "explanation_group": "protective_behaviors",
+      "actionable": false,
+      "barrier_code": null
+    },
+    {
+      "name": "chronic_med_condition",
+      "question": "Has a chronic medical condition (e.g. asthma, diabetes, heart disease)",
+      "key_question": false,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "rank": 16,
+      "importance": 0.0965,
+      "explanation_group": "chronic_med_condition",
+      "actionable": false,
+      "barrier_code": null
+    },
+    {
+      "name": "household_children",
+      "question": "Number of children in the household (3 = three or more)",
+      "key_question": false,
+      "type": "ordinal",
+      "values": [
+        {
+          "value": 0,
+          "label": "0"
+        },
+        {
+          "value": 1,
+          "label": "1"
+        },
+        {
+          "value": 2,
+          "label": "2"
+        },
+        {
+          "value": 3,
+          "label": "3 or more"
+        }
+      ],
+      "rank": 17,
+      "importance": 0.0606,
+      "explanation_group": "household_children",
+      "actionable": false,
+      "barrier_code": null
+    },
+    {
+      "name": "race",
+      "question": "Race / ethnicity",
+      "key_question": false,
+      "type": "category",
+      "values": [
+        {
+          "value": "White",
+          "label": "White"
+        },
+        {
+          "value": "Black",
+          "label": "Black"
+        },
+        {
+          "value": "Hispanic",
+          "label": "Hispanic"
+        },
+        {
+          "value": "Other or Multiple",
+          "label": "Other or Multiple"
+        }
+      ],
+      "rank": 18,
+      "importance": 0.0574,
+      "explanation_group": "race",
+      "actionable": false,
+      "barrier_code": null
+    },
+    {
+      "name": "rent_or_own",
+      "question": "Housing situation",
+      "key_question": false,
+      "type": "category",
+      "values": [
+        {
+          "value": "Own",
+          "label": "Own"
+        },
+        {
+          "value": "Rent",
+          "label": "Rent"
+        }
+      ],
+      "rank": 19,
+      "importance": 0.0561,
+      "explanation_group": "rent_or_own",
+      "actionable": false,
+      "barrier_code": null
+    },
+    {
+      "name": "income_poverty",
+      "question": "Household income relative to the poverty threshold",
+      "key_question": false,
+      "type": "ordinal_category",
+      "values": [
+        {
+          "value": "Below Poverty",
+          "label": "Below Poverty"
+        },
+        {
+          "value": "<= $75,000, Above Poverty",
+          "label": "<= $75,000, Above Poverty"
+        },
+        {
+          "value": "> $75,000",
+          "label": "> $75,000"
+        }
+      ],
+      "rank": 20,
+      "importance": 0.0552,
+      "explanation_group": "income_poverty",
+      "actionable": false,
+      "barrier_code": null
+    },
+    {
+      "name": "employment_status",
+      "question": "Employment status",
+      "key_question": false,
+      "type": "category",
+      "values": [
+        {
+          "value": "Employed",
+          "label": "Employed"
+        },
+        {
+          "value": "Not in Labor Force",
+          "label": "Not in Labor Force"
+        },
+        {
+          "value": "Unemployed",
+          "label": "Unemployed"
+        }
+      ],
+      "rank": 21,
+      "importance": 0.0511,
+      "explanation_group": "employment_status",
+      "actionable": false,
+      "barrier_code": null
+    },
+    {
+      "name": "marital_status",
+      "question": "Marital status",
+      "key_question": false,
+      "type": "category",
+      "values": [
+        {
+          "value": "Married",
+          "label": "Married"
+        },
+        {
+          "value": "Not Married",
+          "label": "Not Married"
+        }
+      ],
+      "rank": 22,
+      "importance": 0.0439,
+      "explanation_group": "marital_status",
+      "actionable": false,
+      "barrier_code": null
+    },
+    {
+      "name": "census_msa",
+      "question": "Residence within a metropolitan statistical area (MSA)",
+      "key_question": false,
+      "type": "category",
+      "values": [
+        {
+          "value": "MSA, Not Principle  City",
+          "label": "MSA, Not Principle  City"
+        },
+        {
+          "value": "MSA, Principle City",
+          "label": "MSA, Principle City"
+        },
+        {
+          "value": "Non-MSA",
+          "label": "Non-MSA"
+        }
+      ],
+      "rank": 23,
+      "importance": 0.0381,
+      "explanation_group": "census_msa",
+      "actionable": false,
+      "barrier_code": null
+    },
+    {
+      "name": "household_adults",
+      "question": "Number of other adults in the household (3 = three or more)",
+      "key_question": false,
+      "type": "ordinal",
+      "values": [
+        {
+          "value": 0,
+          "label": "0"
+        },
+        {
+          "value": 1,
+          "label": "1"
+        },
+        {
+          "value": 2,
+          "label": "2"
+        },
+        {
+          "value": 3,
+          "label": "3 or more"
+        }
+      ],
+      "rank": 24,
+      "importance": 0.0168,
+      "explanation_group": "household_adults",
+      "actionable": false,
+      "barrier_code": null
+    },
+    {
+      "name": "sex",
+      "question": "Sex",
+      "key_question": false,
+      "type": "category",
+      "values": [
+        {
+          "value": "Female",
+          "label": "Female"
+        },
+        {
+          "value": "Male",
+          "label": "Male"
+        }
+      ],
+      "rank": 25,
+      "importance": 0.0152,
+      "explanation_group": "sex",
+      "actionable": false,
+      "barrier_code": null
+    },
+    {
+      "name": "child_under_6_months",
+      "question": "Has regular close contact with a child under six months",
+      "key_question": false,
+      "type": "binary",
+      "values": [
+        {
+          "value": 0,
+          "label": "No"
+        },
+        {
+          "value": 1,
+          "label": "Yes"
+        }
+      ],
+      "rank": 26,
+      "importance": 0.0125,
+      "explanation_group": "child_under_6_months",
+      "actionable": false,
+      "barrier_code": null
+    }
+  ],
+  "barrier_codes": [
+    {
+      "code": "doubts_effectiveness",
+      "label": "Doubts that the vaccine works",
+      "description": "The resident does not believe the seasonal flu vaccine is effective, is unsure, or is only partly convinced (any answer short of \"very effective\").",
+      "question": "opinion_seas_vacc_effective",
+      "barrier_when": {
+        "op": "<=",
+        "value": 4
+      },
+      "kb_categories": [
+        "vaccine_facts",
+        "communication"
+      ],
+      "is_fallback": false
+    },
+    {
+      "code": "low_perceived_risk",
+      "label": "Feels at low risk from flu",
+      "description": "The resident thinks they are unlikely to get sick with flu without the vaccine.",
+      "question": "opinion_seas_risk",
+      "barrier_when": {
+        "op": "<=",
+        "value": 2
+      },
+      "kb_categories": [
+        "vaccine_facts",
+        "communication"
+      ],
+      "is_fallback": false
+    },
+    {
+      "code": "fears_side_effects",
+      "label": "Worried about getting sick from the vaccine",
+      "description": "The resident is worried that the flu vaccine itself will make them ill.",
+      "question": "opinion_seas_sick_from_vacc",
+      "barrier_when": {
+        "op": ">=",
+        "value": 4
+      },
+      "kb_categories": [
+        "vaccine_facts",
+        "communication"
+      ],
+      "is_fallback": false
+    },
+    {
+      "code": "no_doctor_recommendation",
+      "label": "No recommendation from a doctor",
+      "description": "No doctor or other health professional has recommended the seasonal flu vaccine to the resident.",
+      "question": "doctor_recc_seasonal",
+      "barrier_when": {
+        "op": "==",
+        "value": 0
+      },
+      "kb_categories": [
+        "communication",
+        "interventions"
+      ],
+      "is_fallback": false
+    },
+    {
+      "code": "access_barrier",
+      "label": "Cost or access barrier",
+      "description": "The resident has no health insurance, so cost and access to a vaccination site are likely obstacles.",
+      "question": "health_insurance",
+      "barrier_when": {
+        "op": "==",
+        "value": 0
+      },
+      "kb_categories": [
+        "interventions"
+      ],
+      "is_fallback": false
+    },
+    {
+      "code": "needs_reminder",
+      "label": "Needs a prompt",
+      "description": "No specific attitude or access barrier stands out. Fallback: the resident most likely needs a reminder and a convenient opportunity.",
+      "question": null,
+      "barrier_when": null,
+      "kb_categories": [
+        "interventions"
+      ],
+      "is_fallback": true
+    }
+  ],
+  "personas": [
+    {
+      "id": 0,
+      "name": "Vaccine Skeptic",
+      "description": "Doubts that the seasonal flu vaccine works and sees little personal risk from flu. The least vaccinated group.",
+      "outreach_tone": "Lead with evidence on vaccine effectiveness from a trusted clinician; listen first, avoid pressure, correct misconceptions respectfully.",
+      "primary_barrier": "doubts_effectiveness",
+      "train_share": 0.1442,
+      "train_seasonal_vaccine_rate": 0.1571
+    },
+    {
+      "id": 1,
+      "name": "Complacent Believer",
+      "description": "Accepts that the vaccine works and is not afraid of it, but feels flu is not a real threat to them. The largest group.",
+      "outreach_tone": "Make the risk personal and concrete (who gets seriously ill, protecting family); make getting vaccinated as convenient as possible.",
+      "primary_barrier": "low_perceived_risk",
+      "train_share": 0.3933,
+      "train_seasonal_vaccine_rate": 0.3817
+    },
+    {
+      "id": 2,
+      "name": "Worried but Wary",
+      "description": "Feels at risk from flu, takes precautions and believes the vaccine works, but is worried about getting sick from the vaccine itself.",
+      "outreach_tone": "Acknowledge the concern; explain that the flu shot cannot cause flu and what the common mild side effects are; reassure with safety data.",
+      "primary_barrier": "fears_side_effects",
+      "train_share": 0.2087,
+      "train_seasonal_vaccine_rate": 0.5001
+    },
+    {
+      "id": 3,
+      "name": "Confident and Engaged",
+      "description": "Feels at risk, trusts the vaccine and is not worried about side effects. The most vaccinated group; those not yet vaccinated mostly need a prompt.",
+      "outreach_tone": "A short reminder with a specific time and place is usually enough; a direct recommendation from a clinician closes the gap.",
+      "primary_barrier": "needs_reminder",
+      "train_share": 0.2538,
+      "train_seasonal_vaccine_rate": 0.7426
+    }
+  ],
+  "warnings": {
+    "low_completeness": "Fewer than 22 of the 26 questions were answered, so the estimate rests on less evidence. Filled in from the top of the form, such questionnaires give a probability of vaccinating that is on average up to about 4 points too high; with only one to three answers it can be much too low.",
+    "key_question_unanswered": "The doctor-recommendation or health-insurance question was left blank. These two questions move the estimate most; a blank is treated as unknown, so the estimate is less certain. Ask them if you can.",
+    "persona_unavailable": "No persona is given: fewer than two of the three opinion questions about the seasonal flu vaccine were answered.",
+    "not_saved": "The prediction was computed but could not be saved: the database is unavailable."
+  },
+  "library_versions": {
+    "python": "3.11.9",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "joblib": "1.6.0"
+  },
+  "limitations": [
+    "Trained on the 2009-2010 US National H1N1 Flu Survey; attitudes, vaccines and access have changed since. The model demonstrates the method and should be retrained on current local data before real use.",
+    "2009-10 was a pandemic season, and the file has no survey weights: rates are sample rates, not population estimates.",
+    "Answers and vaccination status are self-reported, and were recorded after the season in the same interview; part of the link between opinions and vaccination is a result of being vaccinated, so accuracy before people decide is likely lower than reported.",
+    "Contributions describe associations in the data, not causes.",
+    "Ranking quality is lower for adults aged 18-34 and for non-White respondents than overall.",
+    "Sparse questionnaires give over-optimistic probabilities."
+  ],
+  "disclaimer": "Decision support for outreach planning only. Not a diagnosis and not medical advice; it must not be used to deny anyone a service."
+}
